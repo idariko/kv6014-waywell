@@ -6,16 +6,56 @@
     <title>{% block title %}{% endblock %}</title>
 
     <link href="{{ static('bootstrap/css/bootstrap.css') }}" rel="stylesheet">
+
+    <style>
+        html, body {
+            height: 100%;
+        }
+
+        .h-10 {
+            height: 10%;
+        }
+    </style>
 </head>
 <body>
-    <div class="container text-center">
-        <div class="row">
-            <div class="col primary">
-                <p>aaa</p>
+    <div class="row h-100 m-0 bg-secondary">
+        <div class="col flex-column bg-primary h-100" id="side-bar">
+            <div class="container">
+                <h1 class="mt-3">waywell</h1>
+                <p class="text-uppercase">Travel Well</p>
+                <nav class="container">
+                    <ul class="list-group list-group-flush text-white">
+                        <li class="list-group-item">Discover</li>
+                        <li class="list-group-item">Country Guide</li>
+                        <li class="list-group-item">Worldwide Emergencies</li>
+                        <li class="list-group-item">My Checklist</li>
+                    </ul>
+                </nav>
+
+                <div class="card mt-5">
+                    <div class="card-body">
+                        <h2 class="h6 card-title text-uppercase">Your next chapter</h2>
+                        <h3 class="card-subtitle mb-2">Country</h3>
+
+                        <p>Date-Date Month Year</p>
+                        <div class="progress">
+                            <div class="progress-bar"></div>
+                        </div>
+                        <p>X out of Y essentials ready</p>
+                    </div>
+                </div>
             </div>
-            <div class="col-6">
-                <!-- this is where site content goes-->
-                {% block content %}{% endblock %}
+        </div>
+        <div class="col-10 flex-column h-100">
+            <!-- top bar -->
+            <div class="row h-10 bg-white" id="top-navbar">
+                <div class="col">Your travel companion / Discovery</div>
+                <div class="col">[Bell] [PFP] [Username]</div>
+            </div>
+
+            <!-- this is where site content goes-->
+            <div class="container" id="content">
+            {% block content %}{% endblock %}
             </div>
         </div>
     </div>
