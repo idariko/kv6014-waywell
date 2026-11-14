@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block columns %}
+<div class="container-fluid h-100">
+    <div class="row h-100">
+        <div class="col-lg-5 col-2 order-2 h-100 p-lg-5 p-0 position-fixed bg-primary text-white" id="sidebar">
+            <a href="" class="h1 text-white text-decoration-none text-center text-lg-start">
+                <p>
+                    <img class="mx-auto d-sm-inline" src="{{ static('images/icon.svg') }}" role="img" aria-hidden="true"/>
+                    <span class="d-none d-lg-inline">waywell</span>
+                </p>
+            </a>
+
+            <p class="h3 d-none d-lg-block mt-5">
+                Travel well.<br>Feel prepared.
+            </p>
+
+            <p class="d-none d-lg-block mb-5"> Your thoughtful companion for safer, easier and more memorable journeys. </p>
+
+            <div class="card text-bg-light d-none d-lg-block">
+                <div class="card-body">
+                    <span class="material-symbols-outlined">star</span> Plan your next adventure with confidence.
+                </div>
+            </div>
+            <div class="col-lg-5 col-2 p-lg-5 p-0 d-none d-lg-block fixed-bottom">
+                Discover • Plan • Explore
+            </div>
+        </div>
+        <div class="col offset-2 offset-lg-5 h-100" id="main">
+            {% block content %}{% endblock %}
+        </div>
+    </div>
+</div>
+{% endblock %}

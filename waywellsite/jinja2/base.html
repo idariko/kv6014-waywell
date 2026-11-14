@@ -1,105 +1,50 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ title }}</title>
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>{{ title }}</title>
 
-    <link rel="stylesheet" href="{{ static('bootstrap/css/bootstrap.css') }}"/>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"/>
+		<link rel="stylesheet" href="{{ static('bootstrap/css/bootstrap.css') }}"/>
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"/>
 
-    <style>
-        .material-symbols-outlined {
-          font-variation-settings:
-          'FILL' 0,
-          'wght' 400,
-          'GRAD' 0,
-          'opsz' 20
-        }
-		
-        html, body {
-            height: 100%;
-			background-color: #f7f8f4;
-        }
+		<style>
+			.material-symbols-outlined {
+			  font-variation-settings:
+			  'FILL' 0,
+			  'wght' 400,
+			  'GRAD' 0,
+			  'opsz' 20
+			}
 
-        .h-10 {
-            height: 10%;
-        }
+			html, body {
+				height: 100%;
+				background-color: #f7f8f4;
+			}
 
-        {% block additional_styling %}{% endblock %}
-    </style>
-</head>
-<body>
-    <div class="container-fluid h-100">
-        <div class="row h-100">
-			<div class="col-2 order-2 h-100 p-sm-3 p-0 position-fixed bg-primary text-white" id="sidebar">
-				<a href="" class="h1 text-white text-decoration-none text-center">
-					<p>
-						<img class="mx-auto d-sm-inline" src="{{ static('images/icon.svg') }}" role="img"/>
-						<span class="d-none d-sm-inline">waywell</span>
-					</p>
-				</a>
-				<p class="d-none d-sm-inline mb-2">Travel well</p>
-				
-				<nav aria-label="Dashboard navigation">
-				  <ul class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start">
-						<li class="nav-item align-middle px-0">
-							<a href="/dashboard/discover" class="nav-link text-white">
-								<span class="material-symbols-outlined">explore</span>
-								<span class="ms-1 d-none d-sm-inline">Discover</span>
-							</a>
-						</li>
-						<li class="nav-item align-middle px-0">
-							<a href="/dashboard/guide" class="nav-link text-white">
-								<span class="material-symbols-outlined">map</span>
-								<span class="ms-1 d-none d-sm-inline">Country Guide</span>
-							</a>
-						</li>
-						<li class="nav-item align-middle px-0">
-							<a href="/dashboard/news" class="nav-link text-white">
-								<span class="material-symbols-outlined">e911_emergency</span>
-								<span class="ms-1 d-none d-sm-inline">Worldwide Emergencies</span>
-							</a>
-						</li>
-						<li class="nav-item align-middle px-0">
-							<a href="/dashboard/my_checklist" class="nav-link text-white">
-								<span class="material-symbols-outlined">checklist</span>
-								<span class="ms-1 d-none d-sm-inline">My Checklist</span>
-							</a>
-						</li>
-					</ul>
-				</nav>
-				
-				<div class="col-2 text-center fixed-bottom">
-					<a href="" class="text-white text-decoration-none">
-						<p>
-							<span class="material-symbols-outlined">help</span>
-							<span class="ms-1 d-none d-sm-inline">Help and trusted sources</span>
-						</p>
-					</a>
-					<p class="d-none d-sm-inline">A little preparation.</br>A world of possibility.</p>
-				</div>
-			</div>
-			<div class="col offset-2" id="main">
-				<!-- top bar -->
-				<div class="row h-10 bg-white p-3" id="top-navbar">
-					<div class="col align-self-center text-start">
-						<span class="ms-1 d-none d-sm-inline">Your travel companion /</span> {{ title }}
-					</div>
-					<div class="col align-self-center text-end">
-						<span class="material-symbols-outlined">notifications</span> 
-						<span class="pfp">U</span> 
-						<span class="ms-1 d-none d-sm-inline">Username</span>
-					</div>
-				</div>
+			.h-10 {
+				height: 10%;
+			}
 
-				<!-- this is where site content goes-->
-				<div class="container" id="content">
-				{% block content %}{% endblock %}
-				</div>
-			</div>
-        </div>
-    </div>
-    <script src="{{ static('bootstrap/js/bootstrap.bundle.js') }}"></script>
-</body>
+			.text-divider {
+				width: 100%;
+				text-align: center;
+				border-bottom: 1px solid black;
+				line-height: 0.1em;
+				margin-bottom: 2em;
+			}
+
+			.text-divider span {
+				background-color: #f7f8f4;
+				padding: 0 0.5em;
+			}
+
+			{% block additional_styling %}{% endblock %}
+		</style>
+	</head>
+	<body>
+		{% block columns %}
+		{% endblock %}
+		<script src="{{ static('bootstrap/js/bootstrap.bundle.js') }}"></script>
+	</body>
 </html>

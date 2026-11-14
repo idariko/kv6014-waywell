@@ -21,5 +21,6 @@ from . import views
 urlpatterns = [
     path('', views.home),
     path('dashboard/', include("dashboard.urls")),
+    path('auth/', include('auth.urls')),
     path('admin/', admin.site.urls),
 ]
