@@ -1,3 +1,202 @@
 {% extends "base_dashboard.html" %}
 {% block content %}
+    <div class="row d-flex my-3">
+        <div class="card">
+            <div class="card-body">
+                <p class="card-text">
+                    <span class="material-symbols-outlined" style="margin-right: 0.5em">travel</span>
+                    Galle Sri Lanka
+                    <span style="border-right: solid 1px black; margin: 0 1em"></span>
+                    12-26 Jan 2027 • 14 nights 1 traveler
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <div class="row d-flex mb-3">
+        <div class="card">
+            <div class="row d-flex">
+                <div class="col-lg flex-column">
+                    <div class="card-body">
+                        <h2 class="h6 card-title text-uppercase">Your health guide</h2>
+                        <h3 class="h3 card-text">Galle, Sri Lanka</h3>
+                        <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec et ultrices elit, vitae imperdiet nibh. Phasellus pharetra elit eget ipsum dignissim molestie. Fusce placerat risus sit amet lectus pellentesque efficitur.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg flex-column">
+                    <img src="{{ static('images/locations/siarhei-palishchuk-sri-lanka-unsplash.jpg') }}" class="img card-img"/>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row d-flex">
+        <nav aria-label="Guide navigation">
+            <ul class="nav nav-tabs" id="tabs">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="overview-tab" data-bs-toggle="tab" data-bs-target="#overview-pane">Overview</button>
+                </li>
+
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="vaccinations-tab" data-bs-toggle="tab" data-bs-target="#vaccinations-pane">Vaccinations</button>
+                </li>
+
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="kit-tab" data-bs-toggle="tab" data-bs-target="#kit-pane">Medicines and Kit</button>
+                </li>
+
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="stay-well-tab" data-bs-toggle="tab" data-bs-target="#stay-well-pane">Staying Well</button>
+                </li>
+
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="trusted-sources-tab" data-bs-toggle="tab" data-bs-target="#trusted-sources-pane">Trusted Sources</button>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="tab-content" id="tab-content">
+            <div class="tab-pane fade show active" id="overview-pane" role="tabpanel" aria-labelledby="overview-tab" tabindex="0">
+                <div class="row d-flex p-3 mb-3">
+                    <div class="col-lg-8 flex-column">
+                        <div class="card p-3 mb-3">
+                            <div class="card-body">
+                                <h2 class="h3 card-title">
+                                    <span class="material-symbols-outlined">vaccines</span>
+                                    Vaccinations to discuss
+                                </h2>
+
+                                <p>Your health history, route and activities matter. These are discussion prompts, not a personalized vaccine recommendation.</p>
+
+                                <hr>
+
+                                <p class="badge text-bg-success" aria-hidden="true">Routine</p>
+                                <h3 class="h4">Review your routine protection</h3>
+                                <p>Ask whether routine vaccines, such as measles, tetanus and influenza, are up to date.</p>
+
+                                <hr>
+
+                                <p class="badge text-bg-success" aria-hidden="true">Recommended to discuss</p>
+                                <h3 class="h4">Consider destination-specific protection</h3>
+                                <p>Discuss hepatitis A, typhoid and other vaccines based on your itinerary, activities and health.</p>
+
+                                <hr>
+
+                                <p class="badge text-bg-warning" aria-hidden="true">Verify entry requirements</p>
+                                <h3 class="h4">Check the rules for your full route</h3>
+                                <p>Requirements may depend on transit and countries visited. Verify with official destination authorities; none are asserted here.</p>
+                            </div>
+                        </div>
+
+                        <div class="card p-3 mb-3">
+                            <div class="card-body">
+                                <h2 class="h3 card-title">
+                                    <span class="material-symbols-outlined" aria-hidden="true">medical_services</span>
+                                    A thoughtfully packed medical kit
+                                </h2>
+                                <ul class="list-unstyled">
+                                    <li class="mb-2 card-text">
+                                        <span class="material-symbols-outlined" aria-hidden="true">pill</span> Your regular prescriptions
+                                        <br>Carry enough for your trip in original labeled packaging, plus a prescription copy. Check medicine import restrictions before travel.
+                                    </li>
+
+                                    <li class="mb-2 card-text">
+                                        <span class="material-symbols-outlined" aria-hidden="true">health_and_safety</span> Itinerary-specific medicines
+                                        <br>Ask a clinician whether malaria prevention or other medicines are appropriate for the exact places you will visit. Do not self-prescribe.
+                                    </li>
+
+                                    <li class="mb-2 card-text">
+                                        <span class="material-symbols-outlined" aria-hidden="true">healing</span> Everyday essentials
+                                        <br>Pack dressings, antiseptic, oral rehydration supplies and any clinician-advised treatments. Keep essentials in your hand luggage.
+                                    </li>
+                                </ul>
+
+                                <button type="button" class="btn btn-secondary" href="">Review in my checklist <span class="material-symbols-outlined">arrow_outward</span></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg flex-column">
+                        <div class="card p-3 mb-3">
+                            <div class="card-body">
+                                <h2 class="h4 card-title">
+                                    <span class="material-symbols-outlined" aria-hidden="true">sensors</span>
+                                    Before you go, check again
+                                </h2>
+
+                                <p class="mb-2">No live advisory feed</p>
+                                <p>Health notices can change. This demo does not assess current outbreaks or destination risk. Check official updates before departure and during your trip.</p>
+
+                                <a href="">CDC Travelers’ Health ↗</a>
+                                <a href=""><br>WHO health updates ↗</a>
+                            </div>
+                        </div>
+
+                        <div class="card p-3 mb-3">
+                            <div class="card-body">
+                                <h2 class="h4 card-title">
+                                    Small habits. big difference.
+                                </h2>
+
+                                <ul class="list-unstyled">
+                                    <li class="mb-2 card-text">
+                                        <span class="material-symbols-outlined" aria-hidden="true">pest_control</span> Prevent mosquito bites
+                                        <br>Use repellent as labeled, cover up and choose screened or air-conditioned rooms.
+                                    </li>
+
+                                    <li class="mb-2 card-text">
+                                        <span class="material-symbols-outlined" aria-hidden="true">water_full</span> Food & water care
+                                        <br>Choose safe drinking water and freshly cooked food. Wash hands often.
+                                    </li>
+
+                                    <li class="mb-2 card-text">
+                                        <span class="material-symbols-outlined" aria-hidden="true">wb_sunny</span> Heat, roads & animals
+                                        <br>Plan shade and hydration, wear a helmet or seat belt, and avoid touching animals.
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="card p-3 mb-3">
+                            <div class="card-body">
+                                <h2 class="h4 card-title">
+                                    <span class="material-symbols-outlined" aria-hidden="true">stethoscope</span>
+                                    <br>Your best next step? A conversation.
+                                </h2>
+
+                                <p class="card-text">Book a travel-health visit ideally 4–6 weeks before departure. Bring your route, vaccine record and medication list. A last-minute visit is still worthwhile.</p>
+
+                                <a href=""><p>Add consultation to checklist</p></a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="vaccinations-pane" role="tabpanel" aria-labelledby="vaccinations-tab" tabindex="0">
+                <div class="row d-flex p-3">
+                    z
+                </div>
+            </div>
+
+            <div class="tab-pane fade p-3" id="kit-pane" role="tabpanel" aria-labelledby="kit-tab" tabindex="0">
+                <div class="row d-flex">
+                    a
+                </div>
+            </div>
+
+            <div class="tab-pane fade p-3" id="stay-well-pane" role="tabpanel" aria-labelledby="stay-well-tab" tabindex="0">
+                <div class="row d-flex">
+                    q
+                </div>
+            </div>
+
+            <div class="tab-pane fade p-3" id="trusted-sources-pane" role="tabpanel" aria-labelledby="trusted-sources-tab" tabindex="0">
+                <div class="row d-flex">
+                    b
+                </div>
+            </div>
+        </div>
+    </div>
 {% endblock %}

@@ -32,6 +32,12 @@
                         </a>
                     </li>
                     <li class="nav-item align-middle px-0">
+                        <a href="/dashboard/calendar" class="nav-link text-white">
+                            <span class="material-symbols-outlined">calendar_month</span>
+                            <span class="ms-1 d-none d-sm-inline">Calendar</span>
+                        </a>
+                    </li>
+                    <li class="nav-item align-middle px-0">
                         <a href="/dashboard/my_checklist" class="nav-link text-white">
                             <span class="material-symbols-outlined">checklist</span>
                             <span class="ms-1 d-none d-sm-inline">My Checklist</span>
@@ -47,12 +53,12 @@
                         <span class="ms-1 d-none d-sm-inline">Help and trusted sources</span>
                     </p>
                 </a>
-                <p class="d-none d-sm-inline">A little preparation.</br>A world of possibility.</p>
+                <p class="d-none d-sm-inline">A little preparation.<br>A world of possibility.</p>
             </div>
         </div>
         <div class="col offset-2" id="main">
             <!-- top bar -->
-            <div class="row h-10 bg-white p-3" id="top-navbar">
+            <div class="row bg-white p-3" id="top-navbar">
                 <div class="col align-self-center text-start">
                     <span class="ms-1 d-none d-sm-inline">Your travel companion /</span> {{ title }}
                 </div>
@@ -67,6 +73,13 @@
             <div class="container" id="content">
             {% block content %}{% endblock %}
             </div>
+
+            <hr>
+
+            <footer class="small text-center pb-3">
+                <span class="material-symbols-outlined">info</span>
+                Illustrative planning content, not live medical advice. Verify current guidance with CDC Travelers' Health and WHO, and consult a travel-health professional for advice specific to you.
+            </footer>
         </div>
     </div>
 </div>
