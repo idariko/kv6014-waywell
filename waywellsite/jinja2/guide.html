@@ -5,7 +5,7 @@
             <div class="card-body">
                 <p class="card-text">
                     <span class="material-symbols-outlined" style="margin-right: 0.5em">travel</span>
-                    Galle Sri Lanka
+                    {{ country_name }}
                     <span style="border-right: solid 1px black; margin: 0 1em"></span>
                     12-26 Jan 2027 • 14 nights 1 traveler
                 </p>
@@ -19,13 +19,14 @@
                 <div class="col-lg flex-column">
                     <div class="card-body">
                         <h2 class="h6 card-title text-uppercase">Your health guide</h2>
-                        <h3 class="h3 card-text">Galle, Sri Lanka</h3>
+                        <h3 class="h3 card-text">{{ country_name }}</h3>
                         <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec et ultrices elit, vitae imperdiet nibh. Phasellus pharetra elit eget ipsum dignissim molestie. Fusce placerat risus sit amet lectus pellentesque efficitur.</p>
                     </div>
                 </div>
 
                 <div class="col-lg flex-column">
-                    <img src="{{ static('images/locations/siarhei-palishchuk-sri-lanka-unsplash.jpg') }}" class="img card-img"/>
+
+                    <img src="{{ static(static_filepath) }}" class="img card-img"/>
                 </div>
             </div>
         </div>

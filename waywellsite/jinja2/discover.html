@@ -12,16 +12,18 @@
                         <p class="card-text">A world of well-prepared adventures.</p>
                         <h2 class="h4 card-title">Where will your next chapter take you?</h2>
 
-                        <form>
+                        <form action="/dashboard/discover/" method="post">
+                            {{ csrf_input }}
                             <div class="row gap-0 align-items-center position-relative">
-                                <label for="search" class="visually-hidden">Search</label>
+
 
                                 <div class="col-auto">
-                                    <span class="material-symbols-outlined form-text w-100">search</span>
+                                    <span class="material-symbols-outlined form-text w-100" aria-hidden="true">search</span>
                                 </div>
 
                                 <div class="col-auto">
-                                    <input type="text" class="form-control" id="search" aria-describedby="search-description"/>
+                                    <label for="search" class="visually-hidden">Search</label>
+                                    {{ form }}
                                 </div>
 
                                 <div class="col-auto">
@@ -31,7 +33,7 @@
                                 </div>
                             </div>
 
-                            <p id="search-description">
+                            <p>
                                 Explore country guides, vaccines to discuss, and everyday prevention.
                             </p>
                         </form>
@@ -39,7 +41,7 @@
                 </div>
 
                 <div class="col-lg flex-column position-relative">
-                    <img src="{{ static('images/locations/siarhei-palishchuk-sri-lanka-unsplash.jpg') }}" class="img card-img"/>
+                    <img src="{{ static('images/locations/sri-lanka.jpg') }}" class="img card-img"/>
                 </div>
             </div>
         </div>
@@ -110,7 +112,7 @@
         <!-- maybe a carousel? -->
         <div class="col flex-column mb-3 mb-lg-0">
             <div class="card h-100">
-                <img src="{{ static('images/locations/su-san-lee-japan-unsplash.jpg') }}" class="img card-img-top"/>
+                <img src="{{ static('images/locations/japan.jpg') }}" class="img card-img-top"/>
                 <div class="card-body">
                     <a href=""><h3 class="card-title">Japan <span class="material-symbols-outlined">arrow_outward</span></h3></a>
                     <p class="card-text">City adventures and beach escapes.</p>
@@ -120,7 +122,7 @@
 
         <div class="col flex-column mb-3 mb-lg-0">
             <div class="card h-100">
-                <img src="{{ static('images/locations/alea-film-malaysia-unsplash.jpg') }}" class="img card-img-top"/>
+                <img src="{{ static('images/locations/malaysia.jpg') }}" class="img card-img-top"/>
                 <div class="card-body">
                     <a href=""><h3 class="card-title">Malaysia <span class="material-symbols-outlined">arrow_outward</span></h3></a>
                     <p class="card-text">Coastal days and colourful city streets.</p>
@@ -130,7 +132,7 @@
 
         <div class="col flex-column mb-3 mb-lg-0">
             <div class="card h-100">
-                <img src="{{ static('images/locations/marina-lobato-vietnam-unsplash.jpg') }}" class="img card-img-top"/>
+                <img src="{{ static('images/locations/vietnam.jpg') }}" class="img card-img-top"/>
                 <div class="card-body">
                     <a href=""><h3 class="card-title">Vietnam <span class="material-symbols-outlined">arrow_outward</span></h3></a>
                     <p class="card-text">Tropical beaches and historical venues.</p>

@@ -14,31 +14,32 @@
             <nav aria-label="Dashboard navigation">
               <ul class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start">
                     <li class="nav-item align-middle px-0">
-                        <a href="/dashboard/discover" class="nav-link text-white">
+                        <a href="{{ url('discover') }}" class="nav-link text-white">
                             <span class="material-symbols-outlined">explore</span>
                             <span class="ms-1 d-none d-sm-inline">Discover</span>
                         </a>
                     </li>
+                    <!-- note: change so this so it saves the last search [logged in or not] -->
                     <li class="nav-item align-middle px-0">
-                        <a href="/dashboard/guide" class="nav-link text-white">
+                        <a href="/dashboard/guide/1" class="nav-link text-white">
                             <span class="material-symbols-outlined">map</span>
-                            <span class="ms-1 d-none d-sm-inline">Country Guide</span>
+                            <span class="ms-1 d-none d-sm-inline">Guide</span>
                         </a>
                     </li>
                     <li class="nav-item align-middle px-0">
-                        <a href="/dashboard/news" class="nav-link text-white">
+                        <a href="{{ url('news') }}" class="nav-link text-white">
                             <span class="material-symbols-outlined">e911_emergency</span>
                             <span class="ms-1 d-none d-sm-inline">Worldwide Emergencies</span>
                         </a>
                     </li>
                     <li class="nav-item align-middle px-0">
-                        <a href="/dashboard/calendar" class="nav-link text-white">
+                        <a href="{{ url('calendar') }}" class="nav-link text-white">
                             <span class="material-symbols-outlined">calendar_month</span>
                             <span class="ms-1 d-none d-sm-inline">Calendar</span>
                         </a>
                     </li>
                     <li class="nav-item align-middle px-0">
-                        <a href="/dashboard/my_checklist" class="nav-link text-white">
+                        <a href="{{ url('checklist') }}" class="nav-link text-white">
                             <span class="material-symbols-outlined">checklist</span>
                             <span class="ms-1 d-none d-sm-inline">My Checklist</span>
                         </a>

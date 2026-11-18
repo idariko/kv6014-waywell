@@ -38,7 +38,8 @@ INSTALLED_APPS = [
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
-    # 'django.contrib.staticfiles', ## uncomment this when you need to run manage.py collectstatic(causes errors when debug is off)
+    'django.contrib.postgres',
+    # 'django.contrib.staticfiles', ## uncomment this when you need to run manage.py collectstatic and make sure you re-comment it
 ]
 
 MIDDLEWARE = [

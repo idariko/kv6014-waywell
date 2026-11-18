@@ -19,8 +19,8 @@ from django.urls import include, path
 from . import views
 
 urlpatterns = [
-    path('', views.home),
+    path('', views.home, name="home"),
     path('dashboard/', include("dashboard.urls")),
-    path('auth/', include('auth.urls')),
+    path('auth/', include('auth.urls'), name="auth"),
     path('admin/', admin.site.urls),
 ]
