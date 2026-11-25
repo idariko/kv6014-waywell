@@ -38,8 +38,8 @@ def search(request, search_terms):
 
             return redirect("search", search_terms)
     else:
-        vector = SearchVector("country_name")
-        results = Country.objects.annotate(search=vector).filter(search=search_terms)
+        # using trigram similarity
+        results = Country.objects.filter(country_name__trigram_word_similar=search_terms)
 
         form = SearchForm()
 
