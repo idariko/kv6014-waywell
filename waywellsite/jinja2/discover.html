@@ -41,7 +41,7 @@
                 </div>
 
                 <div class="col-lg flex-column position-relative">
-                    <img src="{{ static('images/locations/sri-lanka.jpg') }}" class="img card-img"/>
+                    <img src="{{ static('images/locations/sri-lanka.jpg') }}" class="img card-img" alt=""/>
                 </div>
             </div>
         </div>
@@ -90,10 +90,12 @@
         <div class="col-lg flex-column">
             <div class="card h-100 p-3">
                 <div class="card-body">
-                    <p class="text-uppercase card-text"><span class="material-symbols-outlined">calendar_clock</span> A little preparation goes a long way</p>
+                    <p class="text-uppercase card-text">
+                        <span class="material-symbols-outlined" aria-hidden="true">calendar_clock</span>
+                        A little preparation goes a long way</p>
                     <h3 class="card-title">Make room for a pre-travel check-in</h3>
                     <p class="card-text">Aim to see a travel-health professional 4-6 weeks before departure. Leaving sooner? A visit can still help.</p>
-                    <p class="card-text"><a href="/dashboard/my_checklist">Start your personal checklist</a></p>
+                    <p class="card-text"><a href="{{ url('checklist') }}">Start your personal checklist</a></p>
                 </div>
             </div>
         </div>
@@ -104,7 +106,10 @@
             <h2 class="mb-3">Somewhere worth preparing for</h2>
         </div>
         <div class="col text-end">
-            <a href="">Explore all destinations <span class="material-symbols-outlined">arrow_outward</span></a>
+            <a href="{{ url('discover') }}">
+                Explore all destinations
+                <span class="material-symbols-outlined" aria-hidden>arrow_outward</span>
+            </a>
         </div>
     </div>
 
@@ -112,9 +117,14 @@
         <!-- maybe a carousel? -->
         <div class="col flex-column mb-3 mb-lg-0">
             <div class="card h-100">
-                <img src="{{ static('images/locations/japan.jpg') }}" class="img card-img-top"/>
+                <img src="{{ static('images/locations/japan.jpg') }}" class="img card-img-top" alt=""/>
                 <div class="card-body">
-                    <a href=""><h3 class="card-title">Japan <span class="material-symbols-outlined">arrow_outward</span></h3></a>
+                    <a href="{{ url('guide', args=[2]) }}">
+                        <h3 class="card-title">
+                            Japan
+                            <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+                        </h3>
+                    </a>
                     <p class="card-text">City adventures and beach escapes.</p>
                 </div>
             </div>
@@ -122,9 +132,14 @@
 
         <div class="col flex-column mb-3 mb-lg-0">
             <div class="card h-100">
-                <img src="{{ static('images/locations/malaysia.jpg') }}" class="img card-img-top"/>
+                <img src="{{ static('images/locations/malaysia.jpg') }}" class="img card-img-top" alt=""/>
                 <div class="card-body">
-                    <a href=""><h3 class="card-title">Malaysia <span class="material-symbols-outlined">arrow_outward</span></h3></a>
+                    <a href="{{ url('guide', args=[3]) }}">
+                        <h3 class="card-title">
+                            Malaysia
+                            <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+                        </h3>
+                    </a>
                     <p class="card-text">Coastal days and colourful city streets.</p>
                 </div>
             </div>
@@ -132,9 +147,14 @@
 
         <div class="col flex-column mb-3 mb-lg-0">
             <div class="card h-100">
-                <img src="{{ static('images/locations/vietnam.jpg') }}" class="img card-img-top"/>
+                <img src="{{ static('images/locations/vietnam.jpg') }}" class="img card-img-top" alt=""/>
                 <div class="card-body">
-                    <a href=""><h3 class="card-title">Vietnam <span class="material-symbols-outlined">arrow_outward</span></h3></a>
+                    <a href="{{ url('guide', args=[4]) }}">
+                        <h3 class="card-title">
+                            Vietnam
+                            <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+                        </h3>
+                    </a>
                     <p class="card-text">Tropical beaches and historical venues.</p>
                 </div>
             </div>

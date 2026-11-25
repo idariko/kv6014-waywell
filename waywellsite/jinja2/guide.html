@@ -4,7 +4,7 @@
         <div class="card">
             <div class="card-body">
                 <p class="card-text">
-                    <span class="material-symbols-outlined" style="margin-right: 0.5em">travel</span>
+                    <span class="material-symbols-outlined" style="margin-right: 0.5em" aria-hidden="true">travel</span>
                     {{ country_name }}
                     <span style="border-right: solid 1px black; margin: 0 1em"></span>
                     12-26 Jan 2027 • 14 nights 1 traveler
@@ -26,7 +26,7 @@
 
                 <div class="col-lg flex-column">
 
-                    <img src="{{ static(static_filepath) }}" class="img card-img"/>
+                    <img src="{{ static(static_filepath) }}" class="img card-img" alt=""/>
                 </div>
             </div>
         </div>
@@ -64,7 +64,7 @@
                         <div class="card p-3 mb-3">
                             <div class="card-body">
                                 <h2 class="h3 card-title">
-                                    <span class="material-symbols-outlined">vaccines</span>
+                                    <span class="material-symbols-outlined" aria-hidden="true">vaccines</span>
                                     Vaccinations to discuss
                                 </h2>
 
@@ -129,8 +129,8 @@
                                 <p class="mb-2">No live advisory feed</p>
                                 <p>Health notices can change. This demo does not assess current outbreaks or destination risk. Check official updates before departure and during your trip.</p>
 
-                                <a href="">CDC Travelers’ Health ↗</a>
-                                <a href=""><br>WHO health updates ↗</a>
+                                <a href="https://wwwnc.cdc.gov/travel" target="_blank">CDC Travelers’ Health ↗</a>
+                                <a href="https://www.who.int/emergencies/disease-outbreak-news" target="_blank"><br>WHO health updates ↗</a>
                             </div>
                         </div>
 

@@ -7,6 +7,7 @@ from django.urls import reverse
 from django.shortcuts import redirect
 from django.contrib.postgres.search import SearchVector
 
+
 # Create your views here.
 @csrf_protect
 def discover(request):
