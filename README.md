@@ -1,0 +1,2 @@
+When contributing, please create a separate branch from main, then pull request when finished. DO NOT directly push to main.
+This is just to avoid confusion when/if multiple people attempt to make conflicting changes.
