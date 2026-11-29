@@ -8,7 +8,7 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('dashboard', '0001_initial')
+        ('dashboard', '0003_alter_country_country_name_and_more')
     ]
 
     operations = [

@@ -5,7 +5,9 @@ from django.views.decorators.csrf import csrf_protect
 from django.http import HttpResponseRedirect
 from django.urls import reverse
 from django.shortcuts import redirect
-from django.contrib.postgres.search import SearchVector
+from .expressions import DaitchMokotoff, Levenshtein
+from django.db.models import F, Value
+from django.db.models.functions import Upper
 
 
 # Create your views here.
@@ -38,8 +40,17 @@ def search(request, search_terms):
 
             return redirect("search", search_terms)
     else:
-        # using trigram similarity
-        results = Country.objects.filter(country_name__trigram_word_similar=search_terms)
+        # attempting to cover as much ground as possible (questionable efficiency)
+        print(f"PRINT: User input: {search_terms}")
+
+        results = Country.objects.annotate(search=F("country_name")).filter(search__contains=search_terms)
+        results = results | Country.objects.annotate(valid_spellings=DaitchMokotoff(F("country_name"))
+                                                               ).filter(valid_spellings__overlap=DaitchMokotoff(Value(search_terms)))
+        results = results | Country.objects.filter(country_name__trigram_word_similar=search_terms)
+        results = results | Country.objects.annotate(dist=Levenshtein(Upper(F("country_name")), Upper(Value(search_terms)), Value(2))
+                                           ).filter(dist__lte=2)
+
+        print(f"PRINT: Found {len(results)} result/s")
 
         form = SearchForm()
 
