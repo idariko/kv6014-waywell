@@ -76,16 +76,16 @@ def guide(request, country_id):
     })
 
 def news(request):
-    return render(request, "base_dashboard.html", context={
-        "title": "News",
+    return render(request, "news.html", context={
+        "title": "Worldwide emergencies",
     })
 
 def my_checklist(request):
-    return render(request, "base_dashboard.html", context={
+    return render(request, "my_checklist.html", context={
         "title": "My Checklist",
     })
 
 def calendar(request):
-    return render(request, "base_dashboard.html", context={
-        "title": "My Calendar",
+    return render(request, "calendar.html", context={
+        "title": "Calendar",
     })
