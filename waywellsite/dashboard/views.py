@@ -85,6 +85,9 @@ def my_checklist(request):
         "title": "My Checklist",
     })
 
+def checklist_redirect(request):
+    return redirect("checklist")
+
 def calendar(request):
     return render(request, "calendar.html", context={
         "title": "Calendar",
