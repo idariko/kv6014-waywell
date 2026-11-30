@@ -8,5 +8,8 @@ urlpatterns = [
     path('guide/<int:country_id>', views.guide, name="guide"),
     path('news/', views.news, name="news"),
     path('my-checklist/', views.my_checklist, name="checklist"),
+    path('my_checklist/', views.checklist_redirect),
+    path('my checklist/', views.checklist_redirect),
+    path('checklist/', views.checklist_redirect),
     path('calendar/', views.calendar, name="calendar"),
 ]
