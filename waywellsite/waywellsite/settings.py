@@ -21,6 +21,8 @@ load_dotenv(env_path)
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+
+# Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
@@ -37,13 +39,14 @@ ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
 INSTALLED_APPS = [
     'whitenoise.runserver_nostatic',
     'dashboard.apps.DashboardConfig',
+    'userauth.apps.UserAuthConfig',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.postgres',
-    # 'django.contrib.staticfiles', ## uncomment this when you need to run manage.py collectstatic and make sure you re-comment it
+    #'django.contrib.staticfiles', ## uncomment this when you need to run manage.py collectstatic and make sure you re-comment it
 ]
 
 MIDDLEWARE = [
@@ -86,6 +89,7 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'waywellsite.wsgi.application'
 
+AUTH_USER_MODEL = 'userauth.User'
 
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
@@ -100,6 +104,7 @@ DATABASES = {
         'PORT': os.getenv("DB_PORT", '5432'),
     }
 }
+
 
 # Password validation
 # https://docs.djangoproject.com/en/6.1/ref/settings/#auth-password-validators

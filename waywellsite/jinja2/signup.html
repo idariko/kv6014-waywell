@@ -4,7 +4,9 @@
     <div class="p-5 m-auto">
         <h2 class="h3">Create your account</h2>
         <p>Start planning meaningful journeys with Waywell</p>
-        <form>
+
+        <form method="post" action="{{ url('signup') }}">
+            {{ csrf_input }}
             <div class="mb-3">
                 <label for="input_name" class="form-label">Full Name</label>
                 <input type="text" id="input_name" class="form-control"/>

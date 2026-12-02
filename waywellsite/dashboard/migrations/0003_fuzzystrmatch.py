@@ -5,7 +5,7 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ("dashboard", "0001_initial"),
+        ("dashboard", "0002_trigram"),
     ]
 
     operations = [

@@ -1,28 +1,36 @@
 {% extends "base_auth.html" %}
 {% block content %}
 <div class="container d-flex h-100">
-    <div class="p-5 m-auto">
+    <div class="p-5 m-auto col-lg-6">
         <h2 class="h3">Welcome Back</h2>
         <p>Sign in to continue planning your journeys.</p>
-        <form>
+
+        <form method="post" action="{{ url('login') }}">
+            {{ csrf_input }}
+            {% if form.errors %}
+            <div class="alert alert-danger" role="alert">
+                Email or password is incorrect. Please try again.
+            </div>
+            {% endif %}
+
             <div class="mb-3">
-                <label for="input_email" class="form-label">Email address</label>
-                <input type="email" id="input_email" class="form-control"/>
+                {{ form.email.label}}
+                {{ form.email }}
             </div>
 
             <div class="mb-3">
-                <label for="input_password" class="form-label">Password</label>
-                <input type="password" id="input_password" class="form-control"/>
+                {{ form.password.label}}
+                {{ form.password }}
             </div>
 
-            <div class="row mb-3">
+            <div class="row mb-3 mx-auto align-self-center">
                 <div class="col mb-3 form-check">
                     <input type="checkbox" id="remember_check" class="form-check-input"/>
                     <label for="remember_check" class="form-label">Remember me</label>
                 </div>
 
                 <div class="col">
-                    <a href="" class="d-inline">Forgot Password?</a>
+                    <a href="/" class="d-inline">Forgot Password?</a>
                 </div>
             </div>
 
@@ -33,7 +41,7 @@
             <p class="text-divider"><span>or</span></p>
 
             <div class="d-grid mb-3">
-                <button type="button" class="btn btn-secondary mb-3">Continue with Google</button>
+                <button type="button" class="btn btn-secondary mb-3">Continue with Google (Demo)</button>
             </div>
 
             <p class="mb-5 text-center">New to Waywell? <a href="/auth/signup/">Create an account</a></p>

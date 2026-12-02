@@ -1,16 +1,18 @@
 from django.shortcuts import get_object_or_404, get_list_or_404, render
 from .models import Country
 from .forms import SearchForm
-from django.views.decorators.csrf import csrf_protect
-from django.http import HttpResponseRedirect
 from django.urls import reverse
 from django.shortcuts import redirect
 from .expressions import DaitchMokotoff, Levenshtein
 from django.db.models import F, Value
 from django.db.models.functions import Upper
-
+from django.views.decorators.csrf import csrf_protect
+from django.contrib.auth.decorators import login_required
 
 # Create your views here.
+def dashboard_redirect(request):
+    return redirect("discover")
+
 @csrf_protect
 def discover(request):
     if request.method == "POST":
@@ -80,14 +82,17 @@ def news(request):
         "title": "Worldwide emergencies",
     })
 
+@login_required(login_url="/auth/login/")
 def my_checklist(request):
     return render(request, "my_checklist.html", context={
         "title": "My Checklist",
     })
 
+@login_required(login_url="/auth/login/")
 def checklist_redirect(request):
     return redirect("checklist")
 
+@login_required(login_url="/auth/login/")
 def calendar(request):
     return render(request, "calendar.html", context={
         "title": "Calendar",
