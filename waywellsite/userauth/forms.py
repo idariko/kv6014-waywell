@@ -1,5 +1,5 @@
 from django.contrib.auth.forms import UserCreationForm, UserChangeForm
-from django.forms import Form, CharField, TextInput, PasswordInput, EmailField, EmailInput
+from django.forms import Form, CharField, TextInput, PasswordInput, EmailField, EmailInput, BooleanField, CheckboxInput
 from .models import User
 
 
@@ -35,8 +35,16 @@ class SignUpForm(Form):
     email = EmailField(label="Email", widget=EmailInput(attrs={"class": "form-control mb-3"}))
     password = CharField(label="Password", widget=PasswordInput(attrs={"class": "form-control mb-3"}))
     password_confirm = CharField(label="Confirm password", widget=PasswordInput(attrs={"class": "form-control mb-3"}))
+    agree_check = BooleanField(label="I agree to the Terms of Service and Privacy Policy", widget=CheckboxInput(attrs={"class": "form-check mb-3"}))
+
     already_exists = False # flag true if an account already exists with that email
     passwords_dont_match = False # flag true if password and password_confirm don't match
+
+class VerifyForm(Form):
+    def clean_input(self):
+        return self.cleaned_data["code"]
+
+    code = CharField(label="Verification Code", widget=TextInput(attrs={"class": "form-control mb-3"}))
 
 # for admin site
 class CustomUserCreationForm(UserCreationForm):

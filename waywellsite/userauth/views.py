@@ -1,8 +1,9 @@
 from django.shortcuts import render
 from django.contrib.auth import authenticate, login, logout
 from django.shortcuts import redirect
+from django.core.exceptions import BadRequest
 from django.views.decorators.debug import sensitive_variables, sensitive_post_parameters
-from django.views.decorators.csrf import csrf_protect
+from django.views.decorators.csrf import csrf_protect, requires_csrf_token
 from .models import User
 from . import forms
 
@@ -70,11 +71,10 @@ def signup(request):
                     "form": form,
                 })
             else:
-                # create account
+                request.session["verify_email"] = email
                 User.objects.create_user(email, name, password)
 
-                # redirect to a little success page and prompt the user to log in
-                return redirect("signup_success")
+                return redirect("verify")
 
     else:
         form = forms.SignUpForm()
@@ -84,7 +84,39 @@ def signup(request):
         "form": form,
     })
 
+def verify(request):
+    if not request.session.has_key("verify_email"):
+        raise BadRequest("Invalid request")
+
+    email = request.session["verify_email"]
+
+    if request.method == "POST":
+        form = forms.VerifyForm(request.POST)
+
+        if form.is_valid():
+            assert len(User.objects.filter(email = email)) == 1 # there should only be 1 account per email
+
+            user = User.objects.filter(email = email)[0]
+            user.set_active()
+
+            return redirect("signup_success")
+    else:
+        form = forms.VerifyForm()
+
+    email_verif = f"{email[0]}***@{email.split('@')[1]}"
+
+    return render(request, "verify.html", context = {
+        "title": "Verify",
+        "form": form,
+        "email": email_verif
+    })
+
 def signup_success(request):
+    if not request.session.has_key("verify_email"):
+        raise BadRequest("Invalid request")
+
+    request.session.delete("verify_email")
+
     return render(request, "signup_success.html", context = {
         "title": "Sign up",
     })

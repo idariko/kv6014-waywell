@@ -20,3 +20,19 @@ class User(AbstractUser):
 
     def __str__(self):
         return self.email
+
+    def set_active(self):
+        self.is_active = True
+        self.save()
+
+    def set_inactive(self):
+        self.is_active = False
+        self.save()
+
+    def set_email(self, new_email):
+        self.email = new_email
+        self.save()
+
+    def set_name(self, new_name):
+        self.name = new_name
+        self.save()

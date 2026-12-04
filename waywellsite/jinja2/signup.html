@@ -4,15 +4,9 @@
     <div class="p-5 m-auto">
         <h2 class="h3">Create your account</h2>
         <p>Start planning meaningful journeys with Waywell</p>
-
         <form method="post" action="{{ url('signup') }}">
             {{ csrf_input }}
             {{ form }}
-
-            <div class="col mb-3 form-check">
-                <input type="checkbox" id="remember_check" class="form-check-input"/>
-                <label for="remember_check" class="form-label">I agree to the Terms of Service and Privacy Policy</label>
-            </div>
 
             <div class="d-grid mb-3">
                 <button type="submit" class="btn btn-primary mb-3">Create account</button>
@@ -22,6 +16,7 @@
 
             <div class="d-grid mb-3">
                 <button type="button" class="btn btn-secondary mb-3">Continue with Google</button>
+                <p class="small text-muted">Demo. This button does nothing.</p>
             </div>
 
             <p class="mb-5 text-center">Already have an account?<br><a href="/auth/login/">Click here to sign in</a></p>

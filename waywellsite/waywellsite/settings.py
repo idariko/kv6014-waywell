@@ -91,6 +91,9 @@ WSGI_APPLICATION = 'waywellsite.wsgi.application'
 
 AUTH_USER_MODEL = 'userauth.User'
 
+SESSION_ENGINE = 'django.contrib.sessions.backends.signed_cookies'
+SESSION_COOKIE_HTTPONLY = True
+
 # Database
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
