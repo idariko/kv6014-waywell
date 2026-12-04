@@ -1,3 +1,17 @@
 {% extends "base_auth.html" %}
 {% block content %}
+<div class="container d-flex h-100">
+    <div class="p-5 m-auto col-lg-6 h-50">
+        <h3 class="mb-3">Welcome</h3>
+        <div class="mb-4">Sign in, create an account, or browse.</div>
+        <div class="row d-flex my-3">
+            <a href="{{ url('login') }}"><button type="button" class="btn btn-primary mb-3 w-100">Login</button></a>
+            <a href="{{ url('signup') }}"><button type="button" class="btn btn-primary mb-3 w-100">Sign Up</button></a>
+        </div>
+
+        <p class="text-divider mb-4"><span>or</span></p>
+
+        <a href="{{ url('discover') }}"><p class="text-center">Browse as a guest</p></a>
+    </div>
+</div>
 {% endblock %}
