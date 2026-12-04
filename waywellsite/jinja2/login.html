@@ -7,21 +7,13 @@
 
         <form method="post" action="{{ url('login') }}">
             {{ csrf_input }}
-            {% if form.errors %}
+            {% if form.invalid or form.errors %}
             <div class="alert alert-danger" role="alert">
                 Email or password is incorrect. Please try again.
             </div>
             {% endif %}
 
-            <div class="mb-3">
-                {{ form.email.label}}
-                {{ form.email }}
-            </div>
-
-            <div class="mb-3">
-                {{ form.password.label}}
-                {{ form.password }}
-            </div>
+            {{ form }}
 
             <div class="row mb-3 mx-auto align-self-center">
                 <div class="col mb-3 form-check">
@@ -48,4 +40,7 @@
         </form>
     </div>
 </div>
+<script>
+
+</script>
 {% endblock %}

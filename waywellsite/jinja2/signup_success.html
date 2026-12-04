@@ -1,0 +1,24 @@
+{% extends "base_auth.html" %}
+{% block content %}
+<div class="container d-flex h-100">
+    <div class="p-5 m-auto text-center">
+        <p>Account creation successful. Redirecting to login page in... <span id="timer">5</span></p>
+
+        <p><a href="{{ url('login') }}">Click here to redirect now</a></p>
+    </div>
+</div>
+<script>
+    let countdown = 5;
+
+    let x = setInterval(function() {
+        if (countdown === 0) {
+            clearInterval(x);
+            window.location.replace("{{ url('login') }}");
+        }
+
+        document.getElementById("timer").innerHTML = countdown;
+
+        countdown = countdown - 1;
+    }, 1000);
+</script>
+{% endblock %}

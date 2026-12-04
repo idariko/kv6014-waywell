@@ -19,19 +19,21 @@
                             <span class="ms-1 d-none d-sm-inline">Discover</span>
                         </a>
                     </li>
-                    <!-- note: change so this so it saves the last search [logged in or not] -->
+                    {% if request.user.is_authenticated %}
                     <li class="nav-item align-middle px-0">
                         <a href="/dashboard/guide/1" class="nav-link text-white">
                             <span class="material-symbols-outlined">map</span>
-                            <span class="ms-1 d-none d-sm-inline">Guide</span>
+                            <span class="ms-1 d-none d-sm-inline">My Guide</span>
                         </a>
                     </li>
+                    {% endif %}
                     <li class="nav-item align-middle px-0">
                         <a href="{{ url('news') }}" class="nav-link text-white">
                             <span class="material-symbols-outlined">e911_emergency</span>
                             <span class="ms-1 d-none d-sm-inline">Worldwide Emergencies</span>
                         </a>
                     </li>
+                    {% if request.user.is_authenticated %}
                     <li class="nav-item align-middle px-0">
                         <a href="{{ url('calendar') }}" class="nav-link text-white">
                             <span class="material-symbols-outlined">calendar_month</span>
@@ -44,6 +46,7 @@
                             <span class="ms-1 d-none d-sm-inline">My Checklist</span>
                         </a>
                     </li>
+                    {% endif %}
                 </ul>
             </nav>
 
@@ -59,19 +62,21 @@
         </div>
         <div class="col offset-2" id="main">
             <!-- top bar -->
-            <div class="row bg-white p-3" id="top-navbar">
+            <div class="row col-10 offset-2 bg-white p-3 fixed-top" id="top-navbar">
                 <div class="col align-self-center text-start">
                     <span class="ms-1 d-none d-sm-inline">Your travel companion /</span> {{ title }}
                 </div>
+                {% if request.user.is_authenticated %}
                 <div class="col align-self-center text-end">
                     <span class="material-symbols-outlined">notifications</span>
-                    <span class="pfp">U</span>
-                    <span class="ms-1 d-none d-sm-inline">Username</span>
+                    <span>My Account</span>
+                    <a href="{{ url('logout') }}"><button type="button" class="btn btn-light">Logout</button></a>
                 </div>
+                {% endif %}
             </div>
 
             <!-- this is where site content goes-->
-            <div class="container" id="content">
+            <div class="container mt-5" id="content">
             {% block content %}{% endblock %}
             </div>
 

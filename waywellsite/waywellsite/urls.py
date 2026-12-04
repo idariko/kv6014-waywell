@@ -1,7 +1,4 @@
 from django.urls import path, include
-from . import views
-from userauth.forms import CustomLoginForm
-from django.contrib.auth import views as auth_views
 from django.contrib import admin
 from . import views
 

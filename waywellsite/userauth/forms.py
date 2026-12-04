@@ -1,16 +1,44 @@
-from django.contrib.auth.forms import AuthenticationForm, UserCreationForm, UserChangeForm
-from django.forms import ModelForm, EmailField, TextInput, CharField, PasswordInput
-from django.contrib.auth.forms import ReadOnlyPasswordHashField
-from django.core.exceptions import ValidationError
+from django.contrib.auth.forms import UserCreationForm, UserChangeForm
+from django.forms import Form, CharField, TextInput, PasswordInput, EmailField, EmailInput
 from .models import User
 
-class CustomLoginForm(AuthenticationForm):
-    def __init__(self, request, *args, **kwargs):
-        super().__init__(request, *args, **kwargs)
 
-    email = EmailField(label="Email", widget=TextInput(attrs={"class": "form-control"}))
-    password = CharField(label="Password", widget=PasswordInput(attrs={"class": "form-control"}))
+class LoginForm(Form):
+    def clean_input(self):
+        data = (self.cleaned_data["email"], self.cleaned_data["password"])
 
+        return data
+
+    def set_invalid_flag_true(self):
+        self.invalid = True
+
+    email = EmailField(label="Email", widget=EmailInput(attrs={"class": "form-control mb-3"}))
+    password = CharField(label="Password", widget=PasswordInput(attrs={"class": "form-control mb-3"}))
+    invalid = False # if login fails due to user not existing
+
+class SignUpForm(Form):
+    def clean_input(self):
+        data = (self.cleaned_data["name"],
+                self.cleaned_data["email"],
+                self.cleaned_data["password"],
+                self.cleaned_data["password_confirm"],)
+
+        return data
+
+    def set_already_exists_true(self):
+        self.already_exists = True
+
+    def set_passwords_dont_match_true(self):
+        self.passwords_dont_match = True
+
+    name = CharField(label="Full name", widget=TextInput(attrs={"class": "form-control mb-3"}))
+    email = EmailField(label="Email", widget=EmailInput(attrs={"class": "form-control mb-3"}))
+    password = CharField(label="Password", widget=PasswordInput(attrs={"class": "form-control mb-3"}))
+    password_confirm = CharField(label="Confirm password", widget=PasswordInput(attrs={"class": "form-control mb-3"}))
+    already_exists = False # flag true if an account already exists with that email
+    passwords_dont_match = False # flag true if password and password_confirm don't match
+
+# for admin site
 class CustomUserCreationForm(UserCreationForm):
     class Meta:
         model = User
