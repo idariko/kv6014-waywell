@@ -29,6 +29,15 @@ def discover(request):
     return render(request, "discover.html", context={
         "title":"Discover",
         "form": form,
+        "guide_previews": [  # hardcoded for now. will change to pick randomly from the dataset
+            ("Japan", "images/locations/japan.jpg",
+             "A morning view of autumn trees, a distant cityscape, and traditional Japanese buildings.",
+             "City adventures and beach escapes.", 2),
+            ("Malaysia", "images/locations/malaysia.jpg", "A line of rowing boats in a river",
+             "Coastal days and colourful city streets.", 3),
+            ("Vietnam", "images/locations/vietnam.jpg",
+             "A distant daytime view of vibrant turquoise waters and its accompanying dock.",
+             "Tropical beaches and historical venues.", 4)]
     })
 
 @csrf_protect
@@ -80,6 +89,15 @@ def guide(request, country_id):
 def news(request):
     return render(request, "news.html", context={
         "title": "Worldwide emergencies",
+        "sources": [('language', 'Global public health', 'WHO Disease Outbreak News',
+                     'Official reports on public-health events worldwide. Check publication dates and location details.',
+                     'https://www.who.int/emergencies/disease-outbreak-news'),
+                    ('health_and_safety', 'Destination health notices', 'CDC Travelers’ Health',
+                     'Review destination pages and travel health notices for the countries on your full itinerary.',
+                     'https://wwwnc.cdc.gov/travel'),
+                    ('account_balance', 'Local emergency information', 'Destination authorities & your embassy',
+                     'Verify local emergency contacts, access to care and official safety instructions. UK travel advice is linked here; check your own embassy if applicable.',
+                     'https://www.gov.uk/foreign-travel-advice')],
     })
 
 @login_required(login_url="/auth/login/")

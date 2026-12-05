@@ -3,19 +3,16 @@
     <div class="row my-3">
         <form action="/dashboard/discover/" method="post">
             {{ csrf_input }}
-            <div class="row gap-0 align-items-center position-relative">
-                <div class="col-auto">
-                    <span class="material-symbols-outlined form-text w-100" aria-hidden="true">search</span>
-                </div>
+            <div class="row gap-0 align-items-center">
+                <div class="input-group">
+                    <span class="input-group-text material-symbols-outlined py-0" aria-hidden="true">search</span>
 
-                <div class="col-auto">
                     <label for="search" class="visually-hidden">Search</label>
-                    {{ form }}
-                </div>
 
-                <div class="col-auto">
-                    <button type="submit" class="btn btn-primary">
-                        <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+                    {{ form }}
+
+                    <button type="submit" class="btn btn-primary py-0">
+                        <span class="material-symbols-outlined">arrow_forward</span>
                     </button>
                 </div>
             </div>

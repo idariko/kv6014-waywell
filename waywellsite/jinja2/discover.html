@@ -14,20 +14,15 @@
 
                         <form action="/dashboard/discover/" method="post">
                             {{ csrf_input }}
-                            <div class="row gap-0 align-items-center position-relative">
+                            <div class="row gap-0 align-items-center">
+                                <div class="input-group">
+                                    <span class="input-group-text material-symbols-outlined py-0" aria-hidden="true">search</span>
 
-
-                                <div class="col-auto">
-                                    <span class="material-symbols-outlined form-text w-100" aria-hidden="true">search</span>
-                                </div>
-
-                                <div class="col-auto">
                                     <label for="search" class="visually-hidden">Search</label>
-                                    {{ form }}
-                                </div>
 
-                                <div class="col-auto">
-                                    <button type="submit" class="btn btn-primary">
+                                    {{ form }}
+
+                                    <button type="submit" class="btn btn-primary py-0">
                                         <span class="material-symbols-outlined">arrow_forward</span>
                                     </button>
                                 </div>
@@ -40,8 +35,8 @@
                     </div>
                 </div>
 
-                <div class="col-lg flex-column position-relative">
-                    <img src="{{ static('images/locations/sri-lanka.jpg') }}" class="img card-img" alt=""/>
+                <div class="col-lg flex-column">
+	                <img src="{{ static('images/locations/sri-lanka.jpg') }}" class="card-img" alt=""/>
                 </div>
             </div>
         </div>
@@ -114,50 +109,23 @@
     </div>
 
     <div class="row d-flex mb-3">
-        <!-- maybe a carousel? -->
+        {% for country_name, image_src, alt, description, id in guide_previews %}
         <div class="col flex-column mb-3 mb-lg-0">
             <div class="card h-100">
-                <img src="{{ static('images/locations/japan.jpg') }}" class="img card-img-top" alt=""/>
-                <div class="card-body">
-                    <a href="{{ url('guide', args=[2]) }}">
-                        <h3 class="card-title">
-                            Japan
-                            <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
-                        </h3>
-                    </a>
-                    <p class="card-text">City adventures and beach escapes.</p>
-                </div>
-            </div>
-        </div>
+                <img src="{{ static(image_src) }}" class="img img-fluid card-img-top h-75 object-fit-cover" alt="{{alt}}"/>
 
-        <div class="col flex-column mb-3 mb-lg-0">
-            <div class="card h-100">
-                <img src="{{ static('images/locations/malaysia.jpg') }}" class="img card-img-top" alt=""/>
                 <div class="card-body">
-                    <a href="{{ url('guide', args=[3]) }}">
+                    <a href="{{ url('guide', args=[id]) }}">
                         <h3 class="card-title">
-                            Malaysia
+                            {{country_name}}
                             <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
                         </h3>
                     </a>
-                    <p class="card-text">Coastal days and colourful city streets.</p>
-                </div>
-            </div>
-        </div>
 
-        <div class="col flex-column mb-3 mb-lg-0">
-            <div class="card h-100">
-                <img src="{{ static('images/locations/vietnam.jpg') }}" class="img card-img-top" alt=""/>
-                <div class="card-body">
-                    <a href="{{ url('guide', args=[4]) }}">
-                        <h3 class="card-title">
-                            Vietnam
-                            <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
-                        </h3>
-                    </a>
-                    <p class="card-text">Tropical beaches and historical venues.</p>
+                    <p class="card-text">{{description}}</p>
                 </div>
             </div>
         </div>
+        {% endfor %}
     </div>
 {% endblock %}
