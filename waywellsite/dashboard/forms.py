@@ -1,7 +1,7 @@
-from django import forms
+from django.forms import Form, CharField, TextInput
 
-class SearchForm(forms.Form):
-    search_terms = forms.CharField(max_length=256, label="", widget=forms.TextInput(attrs={
+class SearchForm(Form):
+    search_terms = CharField(max_length=256, label="", widget=TextInput(attrs={
         "class": "form-control",
         "id":"search",
     }))

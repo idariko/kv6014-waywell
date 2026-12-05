@@ -1,29 +1,133 @@
 {% extends "base_dashboard.html" %}
 {% block additional_styling %}
-/* Scoped checklist styles; shared dashboard remains unchanged. */
-.ww-checklist { color: #153d3b; }
-.ww-checklist .ck-muted { color: #526b66; font-size: .85rem; }
-.ww-checklist .ck-card { background: #fff; border: 1px solid #dbe5de; border-radius: 16px; }
-.ww-checklist .ck-btn { background: #fff; border: 1px solid #dbe5de; color: #145b50; font-weight: 600; font-size: .85rem; }
-.ww-checklist .ck-btn:hover { background: #e8f0e9; color: #153d3b; }
-.ww-checklist .ck-filter { background: #eef2ec; color: #145b50; border: 1px solid transparent; border-radius: 20px; font-size: .8rem; font-weight: 600; }
-.ww-checklist .ck-filter[aria-pressed="true"] { background: #dcebe1; border-color: #a3c1ae; }
-.ww-checklist .ck-item { display: flex; align-items: flex-start; gap: .65rem; padding: .8rem 0; border-top: 1px solid #dbe5de; }
-.ww-checklist .ck-item label { cursor: pointer; flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: .9rem; }
-.ww-checklist .form-check-input { flex-shrink: 0; margin-top: .2rem; }
-.ww-checklist .form-check-input:checked { background-color: #145b50; border-color: #145b50; }
-.ww-checklist .ck-dark { background: #123e3a; color: #fff; border-radius: 16px; }
-.ww-checklist .ck-dark .ck-muted { color: #c0d5cf; }
-.ww-checklist .ck-progress { height: 7px; background: #32635c; }
-.ww-checklist .ck-progress .progress-bar { background: #e0ef9b; transition: width .2s; }
-.ww-checklist .ck-next { background: #f8f1df; border-radius: 16px; }
-.ww-checklist .ck-guide { background: #e8f0e9; border-radius: 16px; }
-.ww-checklist .ck-link { color: #145b50; font-weight: 600; text-decoration: none; font-size: .85rem; }
-.ww-checklist .ck-link:hover { text-decoration: underline; }
-.ww-checklist .ck-reminder { border: 1px dashed #cbd9cf; border-radius: 12px; text-align: left; width: 100%; background: transparent; }
-.ww-checklist .ck-icon { font-size: 1.25rem; color: #32746a; vertical-align: middle; }
-.ww-checklist .ck-card h2 { font-size: 1rem; }
-.ww-checklist .ck-card[hidden], .ww-checklist [hidden] { display: none !important; }
+  /* Scoped checklist styles; shared dashboard remains unchanged. */
+  .ww-checklist {
+      color: #153d3b;
+  }
+
+  .ww-checklist .ck-muted {
+      color: #526b66;
+      font-size: .85rem;
+  }
+
+  .ww-checklist .ck-card {
+      background: #fff;
+      border: 1px solid
+      #dbe5de;
+      border-radius: 16px; }
+
+  .ww-checklist .ck-btn {
+      background: #fff;
+      border: 1px solid #dbe5de;
+      color: #145b50;
+      font-weight: 600;
+      font-size: .85rem;
+  }
+
+  .ww-checklist .ck-btn:hover {
+      background: #e8f0e9;
+      color: #153d3b;
+  }
+  .ww-checklist .ck-filter {
+      background: #eef2ec;
+      color: #145b50;
+      border: 1px solid transparent;
+      border-radius: 20px;
+      font-size: .8rem;
+      font-weight: 600;
+  }
+
+  .ww-checklist .ck-filter[aria-pressed="true"] {
+      background: #dcebe1;
+      border-color: #a3c1ae;
+  }
+
+  .ww-checklist .ck-item {
+      display: flex;
+      align-items: flex-start;
+      gap: .65rem;
+      padding: .8rem 0;
+      border-top: 1px solid #dbe5de;
+  }
+
+  .ww-checklist .ck-item label {
+      cursor: pointer;
+      flex: 1;
+      min-width: 0;
+      overflow-wrap: anywhere;
+      font-size: .9rem;
+  }
+
+  .ww-checklist .form-check-input {
+      flex-shrink: 0;
+      margin-top: .2rem;
+  }
+
+  .ww-checklist .form-check-input:checked {
+      background-color: #145b50;
+      border-color: #145b50; }
+
+  .ww-checklist .ck-dark {
+      background: #123e3a;
+      color: #fff;
+      border-radius: 16px;
+  }
+
+  .ww-checklist .ck-dark .ck-muted {
+      color: #c0d5cf;
+  }
+
+  .ww-checklist .ck-progress {
+      height: 7px; background: #32635c;
+  }
+
+  .ww-checklist .ck-progress .progress-bar {
+      background: #e0ef9b;
+      transition: width .2s;
+  }
+
+  .ww-checklist .ck-next {
+      background: #f8f1df;
+      border-radius: 16px;
+  }
+
+  .ww-checklist .ck-guide {
+      background: #e8f0e9;
+      border-radius: 16px;
+  }
+
+  .ww-checklist .ck-link {
+      color: #145b50;
+      font-weight: 600;
+      text-decoration: none;
+      font-size: .85rem;
+  }
+
+  .ww-checklist .ck-link:hover {
+      text-decoration: underline;
+  }
+
+  .ww-checklist .ck-reminder {
+      border: 1px dashed #cbd9cf;
+      border-radius: 12px;
+      text-align: left;
+      width: 100%;
+      background: transparent;
+  }
+
+  .ww-checklist .ck-icon {
+      font-size: 1.25rem;
+      color: #32746a;
+      vertical-align: middle;
+  }
+
+  .ww-checklist .ck-card h2 {
+      font-size: 1rem;
+  }
+
+  .ww-checklist .ck-card[hidden], .ww-checklist [hidden] {
+      display: none !important;
+  }
 {% endblock %}
 
 {% block content %}
@@ -137,21 +241,35 @@
   const initialTrip = {city:'Galle',country:'Sri Lanka',start:'2027-01-12',end:'2027-01-26',travelers:1};
   let state = {checked:{},personal:[],trip:{...initialTrip}};
   let filter = 'all';
+
   try {
     const saved = JSON.parse(localStorage.getItem(key));
     if (saved && typeof saved === 'object') {
-      if (saved.checked && typeof saved.checked === 'object') state.checked = saved.checked;
-      if (Array.isArray(saved.personal)) state.personal = saved.personal.filter(item => item && typeof item.id === 'string' && typeof item.title === 'string');
-      if (saved.trip && typeof saved.trip === 'object') state.trip = {...initialTrip,...saved.trip};
+      if (saved.checked && typeof saved.checked === 'object')
+        state.checked = saved.checked;
+
+      if (Array.isArray(saved.personal))
+        state.personal = saved.personal.filter(item => item && typeof item.id === 'string' && typeof item.title === 'string');
+
+      if (saved.trip && typeof saved.trip === 'object')
+        state.trip = {...initialTrip,...saved.trip};
     }
-  } catch (error) { byId('ck-storage').hidden = false; }
-  function save() {
-    try { localStorage.setItem(key, JSON.stringify(state)); }
-    catch (error) { byId('ck-storage').hidden = false; }
+  } catch (error) {
+    byId('ck-storage').hidden = false;
   }
+
+  function save() {
+    try {
+      localStorage.setItem(key, JSON.stringify(state));
+    } catch (error) {
+      byId('ck-storage').hidden = false;
+    }
+  }
+
   function renderPersonal() {
     const area = byId('ck-personal-items');
     area.replaceChildren();
+
     state.personal.forEach(item => {
       const row = document.createElement('div'); row.className = 'ck-item'; row.dataset.item = item.id;
       const box = document.createElement('input'); box.type = 'checkbox'; box.className = 'form-check-input'; box.id = 'ck-' + item.id;
@@ -162,12 +280,16 @@
       row.append(box,label,remove); area.append(row);
     });
   }
+
   function restoreChecks() {
     root.querySelectorAll('[data-item]').forEach(row => {
       const box = row.querySelector('input');
-      if (Object.prototype.hasOwnProperty.call(state.checked,row.dataset.item)) box.checked = state.checked[row.dataset.item] === true;
+
+      if (Object.prototype.hasOwnProperty.call(state.checked,row.dataset.item))
+        box.checked = state.checked[row.dataset.item] === true;
     });
   }
+
   function update() {
     let total = 0, ready = 0, visible = 0;
     root.querySelectorAll('.ck-group').forEach(group => {
@@ -182,6 +304,7 @@
       group.hidden = groupVisible === 0;
       total += groupTotal; ready += groupDone; visible += groupVisible;
     });
+
     byId('ck-all').textContent = total; byId('ck-total').textContent = total;
     byId('ck-done').textContent = ready; byId('ck-ready').textContent = ready;
     byId('ck-todo').textContent = total-ready;
@@ -192,35 +315,60 @@
     byId('ck-empty').hidden = visible > 0;
     root.querySelectorAll('[data-filter]').forEach(btn => btn.setAttribute('aria-pressed',String(btn.dataset.filter === filter)));
   }
+
   root.addEventListener('change', event => {
     const row = event.target.closest('[data-item]');
     if (row && event.target.type === 'checkbox') {state.checked[row.dataset.item] = event.target.checked; save(); update();}
   });
+
   root.querySelectorAll('[data-filter]').forEach(btn => btn.addEventListener('click', () => { filter=btn.dataset.filter; update(); }));
-  function showAdd(show) {byId('ck-add-form').hidden = !show; ['ck-add','ck-reminder'].forEach(id=>byId(id).setAttribute('aria-expanded',String(show))); if(show) byId('ck-new-title').focus();}
+
+  function showAdd(show) {
+    byId('ck-add-form').hidden = !show;
+    ['ck-add','ck-reminder'].forEach(id=>byId(id).setAttribute('aria-expanded',String(show)));
+
+    if(show)
+      byId('ck-new-title').focus();
+  }
+
   ['ck-add','ck-reminder'].forEach(id => byId(id).addEventListener('click',()=>showAdd(true)));
+
   byId('ck-add-cancel').addEventListener('click',()=>{showAdd(false);byId('ck-add').focus();});
+
   byId('ck-add-form').addEventListener('submit',event=>{
     event.preventDefault(); const title=byId('ck-new-title').value.trim(); if(!title) return;
     state.personal.push({id:'custom-'+Date.now()+'-'+Math.random().toString(36).slice(2,8), title});
+
     byId('ck-new-title').value=''; filter='all'; renderPersonal(); restoreChecks(); save(); update(); showAdd(false); byId('ck-add').focus();
   });
-  function dateLabel(value) {return new Date(value+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});}
+
+  function dateLabel(value) {
+    return new Date(value+'T00:00:00Z').toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+  }
+
   function renderTrip() {
     const t=state.trip; byId('ck-city').textContent=t.city; byId('ck-country').textContent=t.country; byId('ck-destination').textContent=t.country;
     const nights=Math.round((Date.parse(t.end)-Date.parse(t.start))/86400000);
+
     byId('ck-dates').textContent=dateLabel(t.start)+' – '+dateLabel(t.end)+' · '+nights+' nights · '+t.travelers+' traveler'+(Number(t.travelers)===1?'':'s');
   }
+
   function showTrip(show) {byId('ck-trip-form').hidden=!show; byId('ck-edit').setAttribute('aria-expanded',String(show)); if(show){const t=state.trip; byId('ck-city-input').value=t.city;byId('ck-country-input').value=t.country;byId('ck-start').value=t.start;byId('ck-end').value=t.end;byId('ck-travelers').value=t.travelers;byId('ck-end').min=t.start;byId('ck-city-input').focus();}}
   byId('ck-edit').addEventListener('click',()=>showTrip(byId('ck-trip-form').hidden));
+
   byId('ck-trip-cancel').addEventListener('click',()=>{showTrip(false);byId('ck-edit').focus();});
+
   byId('ck-start').addEventListener('change',()=>{byId('ck-end').min=byId('ck-start').value;});
+
   byId('ck-trip-form').addEventListener('submit',event=>{event.preventDefault();const city=byId('ck-city-input').value.trim(),country=byId('ck-country-input').value.trim();if(!city||!country)return;state.trip={city,country,start:byId('ck-start').value,end:byId('ck-end').value,travelers:Number(byId('ck-travelers').value)};save();renderTrip();showTrip(false);byId('ck-edit').focus();});
+
   byId('ck-export').addEventListener('click',()=>{
     const lines=['Waywell – Personal travel checklist',state.trip.city+', '+state.trip.country,byId('ck-dates').textContent,''];
-    root.querySelectorAll('.ck-group').forEach(group=>{const rows=group.querySelectorAll('[data-item]');if(!rows.length)return;lines.push(group.querySelector('h2').textContent.trim());rows.forEach(row=>lines.push((row.querySelector('input').checked?'[x] ':'[ ] ')+row.querySelector('.ck-item-title').textContent));lines.push('');});
+    root.querySelectorAll('.ck-group').forEach(group=>{const rows=group.querySelectorAll('[data-item]'); if(!rows.length)return;lines.push(group.querySelector('h2').textContent.trim());rows.forEach(row=>lines.push((row.querySelector('input').checked?'[x] ':'[ ] ')+row.querySelector('.ck-item-title').textContent));lines.push('');});
+
     lines.push('Task progress is not medical clearance.');const blob=new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='waywell-checklist.txt';document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
   });
+
   renderPersonal(); restoreChecks(); renderTrip(); update();
 })();
 </script>

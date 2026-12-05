@@ -1,44 +1,251 @@
 {% extends "base_dashboard.html" %}
 {% block additional_styling %}
-/* Page-specific styles; the shared header and sidebar are unchanged. */
-.ww-calendar {color:#153d3b;}
-.ww-calendar .cal-muted {color:#526b66;font-size:.85rem;}
-.ww-calendar .cal-eyebrow {color:#286f60;font-size:.75rem;font-weight:600;letter-spacing:.03em;}
-.ww-calendar .cal-card {background:#fff;border:1px solid #e2e9e3;border-radius:14px;}
-.ww-calendar .cal-primary {background:#23765e;color:#fff;border:1px solid #23765e;font-weight:600;}
-.ww-calendar .cal-primary:hover {background:#145b50;color:#fff;}
-.ww-calendar .cal-button {color:#145b50;border:1px solid #dbe5de;background:white;font-size:.85rem;}
-.ww-calendar .cal-button:hover {background:#e8f0e9;color:#153d3b;}
-.ww-calendar .cal-toggle {background:#edf2ed;border-radius:8px;padding:3px;display:inline-flex;gap:3px;}
-.ww-calendar .cal-toggle button {border:1px solid transparent;border-radius:6px;background:transparent;color:#526b66;min-width:70px;padding:.35rem .9rem;font-size:.8rem;font-weight:600;}
-.ww-calendar .cal-toggle button[aria-pressed="true"] {background:white;border-color:#dbe5de;color:#153d3b;}
-.ww-calendar .cal-scroll {overflow-x:auto;}
-.ww-calendar .cal-grid {display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;min-width:560px;}
-.ww-calendar .cal-weekday {padding:.5rem .3rem;text-transform:uppercase;font-size:.68rem;color:#526b66;font-weight:600;}
-.ww-calendar .cal-cell {min-height:116px;background:#f3f6f3;border-radius:6px;padding:.35rem;min-width:0;}
-.ww-calendar .cal-cell.outside {background:#f7f8f6;}
-.ww-calendar .cal-cell.outside .cal-day {color:#85958e;}
-.ww-calendar .cal-week .cal-cell {min-height:245px;}
-.ww-calendar .cal-day {display:block;width:100%;border:0;background:transparent;text-align:left;color:#153d3b;font-size:.8rem;font-weight:600;padding:.2rem .25rem .4rem;border-radius:4px;}
-.ww-calendar .cal-day:hover {background:#e4ede7;}
-.ww-calendar .cal-event {display:block;width:100%;border:0;border-radius:5px;text-align:left;padding:.45rem .35rem;margin-bottom:.25rem;font-size:.74rem;line-height:1.3;min-height:40px;color:#153d3b;overflow-wrap:anywhere;}
-.ww-calendar .cal-event:hover {outline:1px solid #52766b;}
-.ww-calendar .cal-travel {background:#d3e8de;}
-.ww-calendar .cal-stay {background:#e5e3f7;}
-.ww-calendar .cal-activity {background:#f8e8d5;}
-.ww-calendar .cal-reminder {background:#dbeaf5;}
-.ww-calendar .cal-dot {width:12px;height:12px;border-radius:3px;flex:none;}
-.ww-calendar .cal-upcoming {border:0;background:#f2f6f3;border-radius:8px;width:100%;text-align:left;color:#153d3b;padding:.7rem;display:flex;gap:.75rem;align-items:flex-start;}
-.ww-calendar .cal-upcoming:hover {background:#e8f0e9;}
-.ww-calendar .cal-date {font-size:.72rem;color:#286f60;font-weight:700;min-width:50px;white-space:nowrap;}
-.ww-calendar .cal-panel {max-width:340px;}
-.ww-calendar .cal-board {max-width:900px;}
-.ww-calendar dialog {border:1px solid #dbe5de;border-radius:16px;padding:1.5rem;width:min(92vw,460px);max-height:90vh;overflow-y:auto;color:#153d3b;}
-.ww-calendar dialog::backdrop {background:rgba(18,62,58,.45);}
-.ww-calendar dialog .form-control,.ww-calendar dialog .form-select {background:#f7f8f4;border-color:#dbe5de;color:#153d3b;}
-.ww-calendar [hidden] {display:none !important;}
-.ww-calendar button:focus-visible {outline:2px solid #23765e;outline-offset:2px;}
-@media(max-width:767px){.ww-calendar .cal-cell{min-height:95px;}.ww-calendar .cal-panel{max-width:100%;}.ww-calendar .cal-grid{min-width:530px;}}
+  /* Page-specific styles; the shared header and sidebar are unchanged. */
+  .ww-calendar {
+    color:#153d3b;
+  }
+
+  .ww-calendar .cal-muted {
+    color:#526b66;
+    font-size:.85rem;
+  }
+
+  .ww-calendar .cal-eyebrow {
+    color:#286f60;
+    font-size:.75rem;
+    font-weight:600;
+    letter-spacing:.03em;
+  }
+
+  .ww-calendar .cal-card {
+    background:#fff;
+    border:1px solid #e2e9e3;
+    border-radius:14px;
+  }
+
+  .ww-calendar .cal-primary {
+    background:#23765e;
+    color:#fff;
+    border:1px solid #23765e;
+    font-weight:600;
+  }
+
+  .ww-calendar .cal-primary:hover {
+    background:#145b50;
+    color:#fff;
+  }
+
+  .ww-calendar .cal-button {
+    color:#145b50;
+    border:1px solid #dbe5de;
+    background:white;
+    font-size:.85rem;
+  }
+
+  .ww-calendar .cal-button:hover {
+    background:#e8f0e9;
+    color:#153d3b;
+  }
+
+  .ww-calendar .cal-toggle {
+    background:#edf2ed;
+    border-radius:8px;
+    padding:3px;
+    display:inline-flex;
+    gap:3px;
+  }
+
+  .ww-calendar .cal-toggle button {
+    border:1px solid transparent;
+    border-radius:6px;
+    background:transparent;
+    color:#526b66;
+    min-width:70px;
+    padding:.35rem .9rem;
+    font-size:.8rem;
+    font-weight:600;
+  }
+
+  .ww-calendar .cal-toggle button[aria-pressed="true"] {
+    background:white;
+    border-color:#dbe5de;
+    color:#153d3b;
+  }
+
+  .ww-calendar .cal-scroll {
+    overflow-x:auto;
+  }
+
+  .ww-calendar .cal-grid {
+    display:grid;
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    gap:4px;
+    min-width:560px;
+  }
+
+  .ww-calendar .cal-weekday {
+    padding:.5rem .3rem;
+    text-transform:uppercase;
+    font-size:.68rem;
+    color:#526b66;
+    font-weight:600;
+  }
+
+  .ww-calendar .cal-cell {
+    min-height:116px;
+    background:#f3f6f3;
+    border-radius:6px;
+    padding:.35rem;
+    min-width:0;
+  }
+
+  .ww-calendar .cal-cell.outside {
+    background:#f7f8f6;
+  }
+
+  .ww-calendar .cal-cell.outside .cal-day {
+    color:#85958e;
+  }
+
+  .ww-calendar .cal-week .cal-cell {
+    min-height:245px;
+  }
+
+  .ww-calendar .cal-day {
+    display:block;
+    width:100%;
+    border:0;
+    background:transparent;
+    text-align:left;
+    color:#153d3b;
+    font-size:.8rem;
+    font-weight:600;
+    padding:.2rem .25rem .4rem;
+    border-radius:4px;
+  }
+
+  .ww-calendar .cal-day:hover {
+    background:#e4ede7;
+  }
+
+  .ww-calendar .cal-event {
+    display:block;
+    width:100%;
+    border:0;
+    border-radius:5px;
+    text-align:left;
+    padding:.45rem .35rem;
+    margin-bottom:.25rem;
+    font-size:.74rem;
+    line-height:1.3;
+    min-height:40px;
+    color:#153d3b;
+    overflow-wrap:anywhere;
+  }
+
+  .ww-calendar .cal-event:hover {
+    outline:1px solid #52766b;
+  }
+
+  .ww-calendar .cal-travel {
+    background:#d3e8de;
+  }
+
+  .ww-calendar .cal-stay {
+    background:#e5e3f7;
+  }
+
+  .ww-calendar .cal-activity {
+    background:#f8e8d5;
+  }
+
+  .ww-calendar .cal-reminder {
+    background:#dbeaf5;
+  }
+
+  .ww-calendar .cal-dot {
+    width:12px;
+    height:12px;
+    border-radius:3px;
+    flex:none;
+  }
+
+  .ww-calendar .cal-upcoming {
+    border:0;
+    background:#f2f6f3;
+    border-radius:8px;
+    width:100%;
+    text-align:left;
+    color:#153d3b;
+    padding:.7rem;
+    display:flex;
+    gap:.75rem;
+    align-items:flex-start;
+  }
+
+  .ww-calendar .cal-upcoming:hover {
+    background:#e8f0e9;
+  }
+
+  .ww-calendar .cal-date {
+    font-size:.72rem;
+    color:#286f60;
+    font-weight:700;
+    min-width:50px;
+    white-space:nowrap;
+  }
+
+  .ww-calendar .cal-panel {
+    max-width:340px;
+  }
+
+  .ww-calendar .cal-board {
+    max-width:900px;
+  }
+
+  .ww-calendar dialog {
+    border:1px solid #dbe5de;
+    border-radius:16px;
+    padding:1.5rem;
+    width:min(92vw,460px);
+    max-height:90vh;
+    overflow-y:auto;
+    color:#153d3b;
+  }
+
+  .ww-calendar dialog::backdrop {
+    background:rgba(18,62,58,.45);
+  }
+
+  .ww-calendar dialog .form-control,
+  .ww-calendar dialog .form-select {
+    background:#f7f8f4;
+    border-color:#dbe5de;
+    color:#153d3b;
+  }
+
+  .ww-calendar [hidden] {
+    display:none !important;
+  }
+
+  .ww-calendar button:focus-visible {
+    outline:2px solid #23765e;
+    outline-offset:2px;
+  }
+
+  @media(max-width:767px){
+    .ww-calendar .cal-cell{
+      min-height:95px;
+    }
+
+    .ww-calendar .cal-panel{
+      max-width:100%;
+    }
+
+    .ww-calendar .cal-grid{
+      min-width:530px;
+    }
+  }
 {% endblock %}
 {% block content %}
 <section id="waywell-calendar" class="ww-calendar py-4 px-xl-3" aria-labelledby="cal-heading">
@@ -111,55 +318,170 @@
   ];
   let events = seed.map(event => ({...event}));
   let storageFailed = false;
-  function validEvent(e) {return e && typeof e.id==='string' && typeof e.title==='string' && typeof e.notes==='string' && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && Object.hasOwn(categories,e.category);}
-  try {const saved=JSON.parse(localStorage.getItem(storageKey));if(Array.isArray(saved)&&saved.every(validEvent))events=saved;} catch(error) {storageFailed=true;}
+
+  function validEvent(e) {
+    return e && typeof e.id==='string' && typeof e.title==='string' && typeof e.notes==='string' && /^\d{4}-\d{2}-\d{2}$/.test(e.date) && Object.hasOwn(categories,e.category);
+  }
+
+  try {
+    const saved=JSON.parse(localStorage.getItem(storageKey));
+
+    if(Array.isArray(saved)&&saved.every(validEvent))
+      events=saved;
+  } catch(error) {
+    storageFailed=true;
+  }
+
   const grid = byId('cal-grid'), dialog = byId('cal-dialog'), form = byId('cal-form');
   let cursor = new Date(2027,0,1), mode='month', editing=null, returnFocus=null;
   const fmtMonth = new Intl.DateTimeFormat('en-GB',{month:'long',year:'numeric'});
   const fmtShort = new Intl.DateTimeFormat('en-GB',{day:'numeric',month:'short'});
   const fmtFull = new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
-  function iso(d) {return `${String(d.getFullYear()).padStart(4,'0')}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;}
-  function parseDate(s) {const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d);}
-  function addDays(d,n) {return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);}
-  function monday(d) {return addDays(d,-((d.getDay()+6)%7));}
-  function make(tag,cls,text) {const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=text;return node;}
-  function status(message) {byId('cal-status').textContent=message;}
-  function save(message) {try{localStorage.setItem(storageKey,JSON.stringify(events));storageFailed=false;status(message+' Saved in this browser.');}catch(error){storageFailed=true;status(message+' Browser storage unavailable; changes may be lost on refresh.');}}
+
+  function iso(d) {
+    return `${String(d.getFullYear()).padStart(4,'0')}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+  }
+
+  function parseDate(s) {
+    const [y,m,d]=s.split('-').map(Number);
+    return new Date(y,m-1,d);
+  }
+
+  function addDays(d,n) {
+    return new Date(d.getFullYear(),d.getMonth(),d.getDate()+n);
+  }
+
+  function monday(d) {
+    return addDays(d,-((d.getDay()+6)%7));
+  }
+
+  function make(tag,cls,text) {
+    const node=document.createElement(tag);
+
+    if(cls)
+      node.className=cls;
+
+    if(text!==undefined)
+      node.textContent=text;
+    return node;
+  }
+
+  function status(message) {
+    byId('cal-status').textContent=message;
+  }
+
+  function save(message) {
+    try{
+      localStorage.setItem(storageKey,JSON.stringify(events));
+      storageFailed=false;
+      status(message+' Saved in this browser.');
+    } catch(error) {
+      storageFailed=true;
+      status(message+' Browser storage unavailable; changes may be lost on refresh.');
+    }
+  }
+
   function render() {
     const first = mode==='month'?new Date(cursor.getFullYear(),cursor.getMonth(),1):monday(cursor);
     const start = monday(first);
     const last = new Date(cursor.getFullYear(),cursor.getMonth()+1,0);
     const total = mode==='month'?Math.ceil(((first.getDay()+6)%7+last.getDate())/7)*7:7;
     const end=addDays(start,6);
+
     byId('cal-period').textContent=mode==='month'?fmtMonth.format(cursor):`${fmtShort.format(start)} – ${fmtShort.format(end)} ${end.getFullYear()}`;
     byId('cal-month').setAttribute('aria-pressed',String(mode==='month'));
     byId('cal-week').setAttribute('aria-pressed',String(mode==='week'));
+
     grid.classList.toggle('cal-week',mode==='week');grid.replaceChildren();
     ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].forEach(day=>grid.append(make('div','cal-weekday',day)));
+
     for(let i=0;i<total;i++){
       const day=addDays(start,i), key=iso(day);
       const cell=make('div','cal-cell'+(mode==='month'&&day.getMonth()!==cursor.getMonth()?' outside':''));
-      const dayButton=make('button','cal-day',day.getDate());dayButton.type='button';dayButton.dataset.date=key;dayButton.setAttribute('aria-label','Add event on '+fmtFull.format(day));dayButton.addEventListener('click',()=>openEditor(null,key,dayButton));cell.append(dayButton);
+      const dayButton=make('button','cal-day',day.getDate());
+
+      dayButton.type='button';
+      dayButton.dataset.date=key;
+      dayButton.setAttribute('aria-label','Add event on '+fmtFull.format(day));
+      dayButton.addEventListener('click',()=>openEditor(null,key,dayButton));
+      cell.append(dayButton);
+
       events.filter(e=>e.date===key).forEach(e=>{
-        const button=make('button','cal-event cal-'+e.category,e.title);button.type='button';button.title=categories[e.category]+': '+e.title;button.setAttribute('aria-label','Edit '+e.title+' on '+fmtFull.format(day));button.addEventListener('click',()=>openEditor(e,null,button));cell.append(button);
-      });grid.append(cell);
+        const button=make('button','cal-event cal-'+e.category,e.title);
+
+        button.type='button';
+        button.title=categories[e.category]+': '+e.title;
+        button.setAttribute('aria-label','Edit '+e.title+' on '+fmtFull.format(day));
+        button.addEventListener('click',()=>openEditor(e,null,button));cell.append(button);
+      });
+
+      grid.append(cell);
     }
-    const upcoming=byId('cal-upcoming');upcoming.replaceChildren();
+
+    const upcoming=byId('cal-upcoming');
+    upcoming.replaceChildren();
+
     const list=events.filter(e=>e.date>=iso(first)).sort((a,b)=>a.date.localeCompare(b.date)||a.title.localeCompare(b.title)).slice(0,4);
-    if(!list.length)upcoming.append(make('p','cal-muted mb-0','No upcoming events from this period.'));
-    list.forEach(e=>{const button=make('button','cal-upcoming');button.type='button';button.append(make('span','cal-date',fmtShort.format(parseDate(e.date)).toUpperCase()));const info=make('span','flex-grow-1');info.append(make('span','d-block small fw-semibold',e.title),make('span','d-block cal-muted',e.notes||categories[e.category]));button.append(info);button.addEventListener('click',()=>openEditor(e,null,button));upcoming.append(button);});
+
+    if(!list.length)
+      upcoming.append(make('p','cal-muted mb-0','No upcoming events from this period.'));
+
+    list.forEach(e=>{
+      const button=make('button','cal-upcoming');
+
+      button.type='button';
+      button.append(make('span','cal-date',fmtShort.format(parseDate(e.date)).toUpperCase()));
+
+      const info=make('span','flex-grow-1');
+
+      info.append(make('span','d-block small fw-semibold',e.title),make('span','d-block cal-muted',e.notes||categories[e.category]));
+      button.append(info);button.addEventListener('click',()=>openEditor(e,null,button));
+      upcoming.append(button);
+    });
   }
-  function navigate(direction) {const next=mode==='month'?new Date(cursor.getFullYear(),cursor.getMonth()+direction,1):addDays(cursor,7*direction);if(next.getFullYear()<1900||next.getFullYear()>9999)return;cursor=next;render();}
-  function openEditor(event,date,trigger){editing=event?event.id:null;returnFocus=trigger;form.reset();byId('cal-dialog-heading').textContent=event?'Edit event':'Add event';byId('cal-name').value=event?event.title:'';byId('cal-date').value=event?event.date:(date||iso(cursor));byId('cal-category').value=event?event.category:'travel';byId('cal-notes').value=event?event.notes:'';byId('cal-delete').hidden=!event;dialog.showModal();byId('cal-name').focus();}
-  function closeEditor(){dialog.close();}
-  byId('cal-prev').addEventListener('click',()=>navigate(-1));byId('cal-next').addEventListener('click',()=>navigate(1));
-  byId('cal-month').addEventListener('click',()=>{mode='month';render();});byId('cal-week').addEventListener('click',()=>{mode='week';render();});
+
+  function navigate(direction) {
+    const next=mode==='month'?new Date(cursor.getFullYear(),cursor.getMonth()+direction,1):addDays(cursor,7*direction);
+
+    if(next.getFullYear()<1900||next.getFullYear()>9999)
+      return;
+
+    cursor=next;
+    render();
+  }
+
+  function openEditor(event,date,trigger) {
+    editing=event?event.id:null;
+    returnFocus=trigger;
+
+    form.reset();
+    byId('cal-dialog-heading').textContent=event?'Edit event':'Add event';
+    byId('cal-name').value=event?event.title:'';
+    byId('cal-date').value=event?event.date:(date||iso(cursor));
+    byId('cal-category').value=event?event.category:'travel';
+    byId('cal-notes').value=event?event.notes:'';
+    byId('cal-delete').hidden=!event;
+    dialog.showModal();
+    byId('cal-name').focus();
+  }
+
+  function closeEditor() {
+    dialog.close();
+  }
+
+  byId('cal-prev').addEventListener('click',()=>navigate(-1));
+  byId('cal-next').addEventListener('click',()=>navigate(1));
+  byId('cal-month').addEventListener('click',()=>{mode='month';render();});
+  byId('cal-week').addEventListener('click',()=>{mode='week';render();});
   byId('cal-add').addEventListener('click',()=>openEditor(null,iso(cursor),byId('cal-add')));
   byId('cal-cancel').addEventListener('click',closeEditor);
+
   dialog.addEventListener('close',()=>{if(returnFocus&&root.contains(returnFocus))returnFocus.focus();else byId('cal-add').focus();});
   form.addEventListener('submit',event=>{event.preventDefault();const title=byId('cal-name').value.trim();if(!title){byId('cal-name').setCustomValidity('Enter an event title.');byId('cal-name').reportValidity();return;}const date=byId('cal-date').value;const item={id:editing||('event-'+Date.now()+'-'+Math.random().toString(36).slice(2)),title,date,category:byId('cal-category').value,notes:byId('cal-notes').value.trim()};if(editing)events=events.map(e=>e.id===editing?item:e);else events.push(item);save(editing?'Event updated.':'Event added.');cursor=parseDate(date);render();closeEditor();});
+
   byId('cal-name').addEventListener('input',()=>byId('cal-name').setCustomValidity(''));
   byId('cal-delete').addEventListener('click',()=>{if(!editing||!window.confirm('Delete this event?'))return;events=events.filter(e=>e.id!==editing);save('Event deleted.');render();closeEditor();});
+
   render();if(storageFailed)status('Saved events could not be loaded. Browser storage may be unavailable.');
 })();
 </script>
