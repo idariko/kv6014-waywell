@@ -5,13 +5,13 @@
         <h3 class="mb-3">Welcome</h3>
         <div class="mb-4">Sign in, create an account, or browse.</div>
         <div class="row d-flex my-3">
-            <a href="{{ url('login') }}"><button type="button" class="btn btn-primary mb-3 w-100">Login</button></a>
-            <a href="{{ url('signup') }}"><button type="button" class="btn btn-primary mb-3 w-100">Sign Up</button></a>
+            <a href="{{ url('login') }}"><button type="button" class="btn ww-btn-highlight-dark mb-3 w-100">Login</button></a>
+            <a href="{{ url('signup') }}"><button type="button" class="btn ww-btn-highlight-dark mb-3 w-100">Sign Up</button></a>
         </div>
 
         <p class="text-divider mb-4"><span>or</span></p>
 
-        <a href="{{ url('discover') }}"><p class="text-center">Browse as a guest</p></a>
+        <a href="{{ url('discover') }}" class="text-center ww-text-primary"><p>Browse as a guest</p></a>
     </div>
 </div>
 {% endblock %}

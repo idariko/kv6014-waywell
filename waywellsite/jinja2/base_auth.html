@@ -2,26 +2,27 @@
 {% block columns %}
 <div class="container-fluid h-100">
     <div class="row h-100">
-        <div class="col-lg-5 col-2 order-2 h-100 p-lg-5 p-0 position-fixed bg-primary text-white" id="sidebar">
-            <a href="" class="h1 text-white text-decoration-none text-center text-lg-start">
-                <p>
-                    <img class="mx-auto d-sm-inline" src="{{ static('images/icon.svg') }}" role="img" aria-hidden="true"/>
+        <div class="col-lg-5 col-2 order-2 h-100 p-lg-5 p-0 position-fixed ww-bg-secondary ww-text-primary" id="sidebar">
+            <a href="/" class="ww-text-primary text-decoration-none text-center text-lg-start">
+                <h1 class="h2 fw-semibold">
+                    <img class="mx-auto d-sm-inline" src="{{ static('images/icon_dark.svg') }}" role="img" width="44px" height="44px" aria-hidden="true"/>
                     <span class="d-none d-lg-inline">waywell</span>
-                </p>
+                </h1>
             </a>
 
-            <p class="h3 d-none d-lg-block mt-5">
+            <p class="h1 d-none d-lg-block fw-semibold" style="margin-top: 5em">
                 Travel well.<br>Feel prepared.
             </p>
 
-            <p class="d-none d-lg-block mb-5"> Your thoughtful companion for safer, easier and more memorable journeys. </p>
+            <p class="d-none d-lg-block mb-5 ww-text-secondary-muted"> Your thoughtful companion for safer, easier and more memorable journeys. </p>
 
             <div class="card text-bg-light d-none d-lg-block">
                 <div class="card-body">
                     <span class="material-symbols-outlined" aria-hidden="true">star</span> Plan your next adventure with confidence.
                 </div>
             </div>
-            <div class="col-lg-5 col-2 p-lg-5 p-0 d-none d-lg-block fixed-bottom">
+
+            <div class="col-lg-5 col-2 p-lg-5 p-0 d-none d-lg-block fixed-bottom ww-text-secondary-muted">
                 Discover • Plan • Explore
             </div>
         </div>

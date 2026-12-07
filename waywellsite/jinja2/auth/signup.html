@@ -1,0 +1,38 @@
+{% extends "base_auth.html" %}
+{% block content %}
+<div class="container d-flex h-100">
+    <div class="p-5 m-auto">
+        <h2 class="h3">Create your account</h2>
+        <p>Start planning meaningful journeys with Waywell</p>
+        <form method="post" action="{{ url('signup') }}">
+            {{ csrf_input }}
+            {% if form.already_exists %}
+            <div class="alert ww-bg-danger" role="alert">
+                Email is already in use.
+            </div>
+            {% endif %}
+
+            {% if form.passwords_dont_match %}
+            <div class="alert ww-bg-danger" role="alert">
+                Passwords don't match.
+            </div>
+            {% endif %}
+
+            {{ form }}
+
+            <div class="d-grid mb-3">
+                <button type="submit" class="btn ww-btn-highlight-dark mb-3">Create account</button>
+            </div>
+
+            <p class="text-divider"><span>or</span></p>
+
+            <div class="d-grid mb-3">
+                <button type="button" class="btn ww-btn-light mb-3">Continue with Google</button>
+                <p class="small ww-muted text-center">Demo. This button does nothing.</p>
+            </div>
+
+            <p class="mb-5 text-center ww-muted">Already have an account?<br><a href="{{ url('login') }}" class="ww-text-primary">Click here to sign in</a></p>
+        </form>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,119 @@
+{% extends "base_dashboard.html" %}
+{% block content %}
+<section class="ww-checklist py-3 px-xl-3" id="travel-checklist" aria-labelledby="checklist-heading">
+  <header class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+      <p class="small fw-semibold text-uppercase mb-1">Your personal preparation plan</p>
+      <h1 class="h2 fw-bold mb-2" id="checklist-heading">Less to remember. More to look forward to.</h1>
+      <p class="ww-muted mb-0">A few thoughtful steps for your <span id="ck-destination">{{ trip_dest }}</span> trip. Make this list your own.</p>
+    </div>
+    <button type="button" class="btn ww-btn-light" id="ck-export">Export checklist <span class="material-symbols-outlined ck-icon" aria-hidden="true">download</span></button>
+  </header>
+
+  <div class="row d-flex mb-3">
+      <div class="card ww-card-sharp ww-muted">
+          <div class="card-body row">
+              <p class="card-text col my-auto">
+                  <span class="material-symbols-outlined" style="margin-right: 0.5em" aria-hidden="true">travel</span>
+                  <span class="fw-semibold ww-text-primary mx-3" id="ck-city">{{ trip_dest.city }}</span>
+                  <span id="ck-country">{{ trip_dest.country }}</span>
+                  <span style="border-right: solid 1px #526b66; margin: 0 1em"></span>
+                  <span class="ck-dates">{{ trip_dest.date }} • {{ trip_dest.nights }} nights {{ trip_dest.travelers }} traveler</span>
+              </p>
+
+              <div class="col text-end">
+                <button type="button" class="btn ww-btn-light" id="ck-edit" aria-expanded="false" aria-controls="ck-trip-form">
+                  Edit trip
+                </button>
+              </div>
+          </div>
+      </div>
+  </div>
+  <form id="ck-trip-form" class="ww-card bg-white p-3 mb-4" hidden>
+    <div class="row g-3">
+      <div class="col-sm-6"><label for="ck-city-input" class="form-label">City</label><input id="ck-city-input" class="form-control" required maxlength="80"></div>
+      <div class="col-sm-6"><label for="ck-country-input" class="form-label">Country</label><input id="ck-country-input" class="form-control" required maxlength="80"></div>
+      <div class="col-sm-5"><label for="ck-start" class="form-label">Departure</label><input id="ck-start" type="date" class="form-control" required></div>
+      <div class="col-sm-5"><label for="ck-end" class="form-label">Return</label><input id="ck-end" type="date" class="form-control" required></div>
+      <div class="col-sm-2"><label for="ck-travelers" class="form-label">Travelers</label><input id="ck-travelers" type="number" min="1" max="99" class="form-control" required></div>
+    </div>
+    <button class="btn ww-btn-light mt-3" type="submit">Save trip</button>
+    <button class="btn ww-btn-light mt-3" type="button" id="ck-trip-cancel">Cancel</button>
+  </form>
+
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+    <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filter checklist">
+      <button type="button" class="btn ck-filter" data-filter="all" aria-pressed="true">All essentials · <span id="ck-all">13</span></button>
+      <button type="button" class="btn ck-filter" data-filter="todo" aria-pressed="false">To do · <span id="ck-todo">8</span></button>
+      <button type="button" class="btn ck-filter" data-filter="done" aria-pressed="false">Completed · <span id="ck-done">5</span></button>
+    </div>
+    <button type="button" class="btn ww-btn-light" id="ck-add" aria-controls="ck-add-form" aria-expanded="false">Add an item +</button>
+  </div>
+  <p class="ww-muted small" id="ck-storage" hidden role="status">Browser storage is unavailable. Changes will last only until this page is closed or refreshed.</p>
+  <div class="row g-4 align-items-start">
+    <div class="col-12 col-xl-9">
+      {% set groups = [
+        ('documents', 'description', 'Documents & peace of mind', [('passport','Passport & travel documents','Copies saved securely, online and offline.',true),('insurance','Travel medical insurance','Check activities, care and evacuation cover.',true),('contacts','Emergency contacts','Save local services, insurer and embassy.',false)]),
+        ('clinician','stethoscope','Your clinician, your plan',[('records','Gather your health records','Vaccine history and current medication list.',true),('consultation','Book a pre-travel consultation','Aim for 4–6 weeks before departure.',false),('vaccines','Review clinician-advised vaccines','Confirm a personal plan and timing.',false),('antibiotics','Review clinician-advised antibiotics and other creams','Confirm a personal plan and timing.',false)]),
+        ('medicines','medical_services','Medicines & first aid',[('firstaid','Pack a first-aid kit','Dressings, antiseptic and rehydration supplies.',true),('prescriptions','Prepare regular prescriptions','Original packaging and prescription copies.',false),('rules','Check medication travel rules','Verify import and storage requirements.',false)]),
+        ('prevention','verified_user','Everyday prevention',[('sun','Pack sun & bite protection','Sunscreen, repellent and covering layers.',true),('food','Plan safer food & water','Hand hygiene and safe drinking water.',false),('advice','Recheck official health advice','CDC, WHO and destination authorities.',false)])
+      ] %}
+      <div class="row g-3" id="ck-groups">
+        {% for group_id, icon, heading, items in groups %}
+        <div class="col-12 col-lg-6 ck-group" data-group="{{ group_id }}">
+          <section class="ck-card p-3 p-xxl-4 h-100" aria-labelledby="ck-heading-{{ group_id }}">
+            <div class="d-flex justify-content-between gap-2 align-items-center mb-3">
+              <h2 id="ck-heading-{{ group_id }}" class="fw-bold mb-0"><span class="material-symbols-outlined ck-icon me-1" aria-hidden="true">{{ icon }}</span> {{ heading }}</h2>
+              <span class="ww-muted text-nowrap" data-count>{{ items|selectattr('3')|list|length }}/{{ items|length }}</span>
+            </div>
+            {% for item_id, item_name, description, checked in items %}
+            <div class="ck-item" data-item="{{ item_id }}">
+              <input class="form-check-input" type="checkbox" id="ck-{{ item_id }}" {% if checked %}checked{% endif %}>
+              <label for="ck-{{ item_id }}"><span class="ck-item-title fw-medium">{{ item_name }}</span><span class="ww-muted d-block mt-1">{{ description }}</span></label>
+            </div>
+            {% endfor %}
+          </section>
+        </div>
+        {% endfor %}
+        <div class="col-12 ck-group" data-group="personal" hidden>
+          <section class="ck-card p-3" aria-labelledby="ck-personal-heading">
+            <div class="d-flex align-items-center justify-content-between mb-3"><h2 class="fw-bold mb-0" id="ck-personal-heading">Personal reminders</h2><span class="ww-muted" data-count>0/0</span></div>
+            <div id="ck-personal-items"></div>
+          </section>
+        </div>
+      </div>
+      <p id="ck-empty" class="ww-muted py-3" hidden>No items match this filter.</p>
+      <button class="ck-reminder ww-muted p-3 mt-3" id="ck-reminder" type="button" aria-expanded="false" aria-controls="ck-add-form"><span class="material-symbols-outlined ck-icon me-2" aria-hidden="true">add</span>Something else on your mind? Add a personal reminder.</button>
+      <form id="ck-add-form" class="ck-card p-3 mt-3" hidden>
+        <label for="ck-new-title" class="form-label fw-semibold">Personal reminder</label>
+        <input id="ck-new-title" class="form-control mb-3" maxlength="120" required placeholder="e.g. Print flight tickets">
+        <button type="submit" class="btn ww-btn-light">Add reminder</button>
+        <button type="button" class="btn ww-btn-light" id="ck-add-cancel">Cancel</button>
+      </form>
+    </div>
+    <aside class="col-12 col-xl-3" aria-label="Preparation summary">
+      <div class="ck-dark p-3 p-xxl-4 mb-3">
+        <p class="small fw-semibold text-uppercase" style="color:#e0ef9b">One step at a time</p>
+        <p class="mb-3"><span class="display-5" id="ck-ready">5</span> <span class="ww-muted">of <span id="ck-total">13</span> ready</span></p>
+        <div class="progress ck-progress mb-3" id="ck-progress" role="progressbar" aria-label="Checklist completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="38"><div class="progress-bar" style="width:38.46%"></div></div>
+        <p class="ww-muted" id="ck-motivation">A good start. Eight small steps left to help you feel more prepared.</p>
+        <p class="ww-muted small mb-0">This is task progress, not a medical clearance or risk score.</p>
+      </div>
+      <div class="ww-card ww-bg-warning p-3 p-xxl-4 mb-3">
+        <p class="small fw-semibold" style="color:#8a611c">Suggested next step</p>
+        <h2 class="h5 fw-bold">Put a travel-health visit on your calendar.</h2>
+        <p class="ww-muted">Your clinician can help with vaccines, prescription planning and advice for your destination. Ideally book 4–6 weeks before departure.</p>
+        <a class="ck-link" href="{{ url('calendar') }}">View travel calendar ↗</a>
+      </div>
+      <div class="ck-guide p-3 p-xxl-4">
+        <span class="material-symbols-outlined ck-icon mb-2" aria-hidden="true">map</span>
+        <h2 class="h6 fw-bold">Keep your guide close.</h2>
+        <p class="ww-muted">Revisit your destination's prevention tips and verify official advice before you go.</p>
+        <a class="ck-link" href="{{ url('discover') }}">Find your destination guide →</a>
+      </div>
+    </aside>
+  </div>
+  <noscript><p class="ww-muted mt-3">Enable JavaScript for progress tracking, personal reminders and export.</p></noscript>
+</section>
+<script src="{{ static('custom/ck_and_trips.js') }}"></script>
+{% endblock %}

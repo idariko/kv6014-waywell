@@ -7,38 +7,9 @@
 
 		<link rel="stylesheet" href="{{ static('bootstrap/css/bootstrap.css') }}"/>
 		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"/>
+		<link rel="stylesheet" href="{{ static('custom/style.css') }}"/>
 
 		<style>
-			.material-symbols-outlined {
-			  font-variation-settings:
-			  'FILL' 0,
-			  'wght' 400,
-			  'GRAD' 0,
-			  'opsz' 20
-			}
-
-			html, body {
-				height: 100%;
-				background-color: #f7f8f4;
-			}
-
-			#top-navbar {
-				height: 5em;
-			}
-
-			.text-divider {
-				width: 100%;
-				text-align: center;
-				border-bottom: 1px solid black;
-				line-height: 0.1em;
-				margin-bottom: 2em;
-			}
-
-			.text-divider span {
-				background-color: #f7f8f4;
-				padding: 0 0.5em;
-			}
-
 			{% block additional_styling %}{% endblock %}
 		</style>
 	</head>

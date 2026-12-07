@@ -9,6 +9,15 @@ from django.db.models.functions import Upper
 from django.views.decorators.csrf import csrf_protect
 from django.contrib.auth.decorators import login_required
 
+trip_dest = {
+    "id": 2,
+    "country": "Sri Lanka",
+    "city": "Galle",
+    "date": "12-26 Jan 2027",
+    "nights": "14",
+    "travelers": "1",
+}
+
 # Create your views here.
 def dashboard_redirect(request):
     return redirect("discover")
@@ -26,7 +35,7 @@ def discover(request):
     else:
         form = SearchForm()
 
-    return render(request, "discover.html", context={
+    return render(request, "dashboard/discover.html", context={
         "title":"Discover",
         "form": form,
         "guide_previews": [  # hardcoded for now. will change to pick randomly from the dataset
@@ -37,8 +46,12 @@ def discover(request):
              "Coastal days and colourful city streets.", 3),
             ("Vietnam", "images/locations/vietnam.jpg",
              "A distant daytime view of vibrant turquoise waters and its accompanying dock.",
-             "Tropical beaches and historical venues.", 4)]
+             "Tropical beaches and historical venues.", 4)],
+        "trip_dest": trip_dest,
     })
+
+def discover_redirect(request):
+    return redirect("discover")
 
 @csrf_protect
 def search(request, search_terms):
@@ -65,11 +78,12 @@ def search(request, search_terms):
 
         form = SearchForm()
 
-    return render(request, "search.html", context={
+    return render(request, "dashboard/search.html", context={
         "title":f"Search results for {search_terms}",
         "search_terms": search_terms,
         "form": form,
         "results": results,
+        "trip_dest": trip_dest,
     })
 
 def guide(request, country_id):
@@ -80,14 +94,15 @@ def guide(request, country_id):
     file_safe_name = country_name.lower().replace(" ", "-")
     static_filepath = f"images/locations/{file_safe_name}.jpg"
 
-    return render(request, "guide.html", context={
+    return render(request, "dashboard/guide.html", context={
         "title":"Guide",
         "country_name": country_name,
         "static_filepath": static_filepath,
+        "trip_dest": trip_dest,
     })
 
 def news(request):
-    return render(request, "news.html", context={
+    return render(request, "dashboard/news.html", context={
         "title": "Worldwide emergencies",
         "sources": [('language', 'Global public health', 'WHO Disease Outbreak News',
                      'Official reports on public-health events worldwide. Check publication dates and location details.',
@@ -98,12 +113,14 @@ def news(request):
                     ('account_balance', 'Local emergency information', 'Destination authorities & your embassy',
                      'Verify local emergency contacts, access to care and official safety instructions. UK travel advice is linked here; check your own embassy if applicable.',
                      'https://www.gov.uk/foreign-travel-advice')],
+        "trip_dest": trip_dest,
     })
 
 @login_required(login_url="/auth/login/")
 def my_checklist(request):
-    return render(request, "my_checklist.html", context={
+    return render(request, "dashboard/my_checklist.html", context={
         "title": "My Checklist",
+        "trip_dest": trip_dest,
     })
 
 @login_required(login_url="/auth/login/")
@@ -112,6 +129,18 @@ def checklist_redirect(request):
 
 @login_required(login_url="/auth/login/")
 def calendar(request):
-    return render(request, "calendar.html", context={
+    return render(request, "dashboard/calendar.html", context={
         "title": "Calendar",
+        "trip_dest": trip_dest,
     })
+
+@login_required(login_url="/auth/login/")
+def settings(request):
+    return render(request, "dashboard/settings.html", context={
+        "title": "My Account",
+        "trip_dest": trip_dest,
+    })
+
+@login_required(login_url="/auth/login/")
+def settings_redirect(request):
+    return redirect("settings.html")

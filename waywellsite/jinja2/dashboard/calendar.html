@@ -1,0 +1,58 @@
+{% extends "base_dashboard.html" %}
+{% block content %}
+<section id="waywell-calendar" class="ww-calendar py-3 px-xl-3" aria-labelledby="cal-heading">
+  <p class="small fw-semibold text-uppercase mb-2">Your travel planner</p>
+  <h1 id="cal-heading" class="h2 fw-bold mb-2">Travel calendar</h1>
+  <p class="ww-muted mb-3">Plan your journey, activities, bookings and important reminders in one place.</p>
+
+  <button type="button" class="btn cal-primary btn-sm px-4 py-2 mb-4" id="cal-add">+ Add event</button>
+  <div class="cal-card p-3 d-flex align-items-center justify-content-between flex-wrap gap-3 mb-3">
+    <div class="d-flex align-items-center gap-2 flex-wrap">
+      <h2 id="cal-period" class="h5 fw-semibold mb-0 me-2" aria-live="polite">January 2027</h2>
+      <button type="button" class="btn cal-button" id="cal-prev" aria-label="Previous period">&#8249;</button>
+      <button type="button" class="btn cal-button" id="cal-next" aria-label="Next period">&#8250;</button>
+    </div>
+    <div class="cal-toggle" role="group" aria-label="Calendar view">
+      <button type="button" id="cal-month" aria-pressed="true">Month</button>
+      <button type="button" id="cal-week" aria-pressed="false">Week</button>
+    </div>
+  </div>
+  <div class="cal-card cal-board p-3 mb-4">
+    <div class="cal-scroll" tabindex="0" aria-label="Calendar dates, scroll horizontally on small screens">
+      <div class="cal-grid" id="cal-grid" aria-label="Calendar"></div>
+    </div>
+  </div>
+  <div class="cal-card cal-panel p-3 mb-3">
+    <h2 class="h6 fw-bold mb-1">Upcoming events</h2>
+    <p class="ww-muted mb-3">Your next travel milestones</p>
+    <div class="d-grid gap-2" id="cal-upcoming"></div>
+  </div>
+  <div class="cal-card cal-panel p-3 mb-4">
+    <h2 class="h6 fw-bold mb-3">Event categories</h2>
+    <div class="d-grid gap-3 small">
+      <div class="d-flex align-items-center gap-2"><span class="cal-dot cal-travel"></span>Travel &amp; transport</div>
+      <div class="d-flex align-items-center gap-2"><span class="cal-dot cal-stay"></span>Accommodation</div>
+      <div class="d-flex align-items-center gap-2"><span class="cal-dot cal-activity"></span>Activities</div>
+      <div class="d-flex align-items-center gap-2"><span class="cal-dot cal-reminder"></span>Personal reminders</div>
+    </div>
+  </div>
+  <p class="ww-muted">Select a date to plan activities or add an event to your trip. Select an event to edit it.</p>
+  <p id="cal-status" class="small" role="status"></p>
+  <dialog id="cal-dialog" aria-labelledby="cal-dialog-heading">
+    <form id="cal-form">
+      <h2 id="cal-dialog-heading" class="h5 fw-bold mb-3">Add event</h2>
+      <div class="mb-3"><label class="form-label small fw-semibold" for="cal-name">Event title *</label><input class="form-control" id="cal-name" required maxlength="100" placeholder="e.g. Flight booking"></div>
+      <div class="mb-3"><label class="form-label small fw-semibold" for="cal-date">Date *</label><input class="form-control" type="date" id="cal-date" min="1900-01-01" max="9999-12-31" required></div>
+      <div class="mb-3"><label class="form-label small fw-semibold" for="cal-category">Category *</label><select class="form-select" id="cal-category" required><option value="travel">Travel &amp; transport</option><option value="stay">Accommodation</option><option value="activity">Activities</option><option value="reminder">Personal reminders</option></select></div>
+      <div class="mb-3"><label class="form-label small fw-semibold" for="cal-notes">Notes (optional)</label><textarea class="form-control" id="cal-notes" rows="3" maxlength="300" placeholder="Add details for your trip"></textarea></div>
+      <p class="ww-muted">Events are saved locally in this browser, not to your account. Avoid entering sensitive information.</p>
+      <div class="d-flex gap-2 flex-wrap">
+        <button type="button" class="btn btn-outline-danger btn-sm me-auto" id="cal-delete" hidden>Delete event</button>
+        <button type="button" class="btn cal-button ms-auto" id="cal-cancel">Cancel</button>
+        <button type="submit" class="btn cal-primary btn-sm">Save event</button>
+      </div>
+    </form>
+  </dialog>
+</section>
+<script src="{{ static('custom/calendar.js') }}"></script>
+{% endblock %}

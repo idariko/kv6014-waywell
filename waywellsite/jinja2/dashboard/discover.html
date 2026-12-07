@@ -1,0 +1,159 @@
+{% extends "base_dashboard.html" %}
+{% block content %}
+<section class="py-3 px-xl-3">
+    <header class="mb-4">
+        <p class="small fw-semibold text-uppercase mb-1">Explore with confidence.</p>
+        <h1 class="h2 fw-bold">Good journeys start with being prepared.</h1>
+        <p>Your destination, your plans, a healthier way to travel.</p>
+    </header>
+
+    <div class="row mb-3">
+        <div class="card ww-card ww-bg-info border-0 p-3 h-25">
+            <div class="row d-flex">
+                <div class="col-lg flex-column">
+                    <div class="card-body">
+                        <p class="card-text">A world of well-prepared adventures.</p>
+                        <h2 class="card-title fw-semibold mb-3" style="width: 60%">Where will your next chapter take you?</h2>
+
+                        <form action="{{ url('discover') }}" method="post">
+                            {{ csrf_input }}
+                            <div class="row gap-0 ww-card-sharp bg-white align-items-center mb-4 py-2">
+                                <div class="col-2 col-md-1 text-start">
+                                    <span class="material-symbols-outlined" style="font-size: 2em" aria-hidden="true">search</span>
+                                </div>
+
+                                <div class="col text-center">
+                                    <label for="search" class="visually-hidden">Search</label>
+
+                                    <span>{{ form }}</span>
+                                </div>
+
+                                <div class="col-3 col-md-2 text-end">
+                                    <button type="submit" class="btn ww-btn-primary">
+                                        <span class="material-symbols-outlined">arrow_forward</span>
+                                    </button>
+                                </div>
+                            </div>
+
+                            <p class="ww-muted">
+                                Explore country guides, vaccines to discuss, and everyday prevention.
+                            </p>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg flex-column">
+	                <img src="{{ static('images/locations/sri-lanka.jpg') }}" class="card-img" alt=""/>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if request.user.is_authenticated %}
+    <div class="row d-flex mb-5">
+        <div class="col-lg flex-column">
+            <div class="card ww-card h-100 p-3">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col">
+                            <h3 class="card-title fw-semibold">Your next trip</h3>
+                        </div>
+
+                        <div class="col text-end">
+                            <p class="badge rounded-pill ww-bg-info ww-text-primary" aria-hidden="true">Planning</p>
+                        </div>
+                    </div>
+
+                    <div class="row p-3">
+                        <div class="col-2 d-none d-lg-block">
+                            <span class="h1 ww-icon-big material-symbols-outlined" aria-hidden="true">
+                                beach_access
+                            </span>
+                        </div>
+
+                        <div class="col">
+                            <p class="h2 fw-semibold">{{ trip_dest.city }}, {{ trip_dest.country}} </p>
+                            <p class="ww-muted">{{ trip_dest.city }} {{ trip_dest.date }}</p>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col">
+                            <p class="ww-muted">{{ trip_dest.nights }} nights {{ trip_dest.travelers }} traveler</p>
+                        </div>
+
+                        <div class="col text-end">
+                            <a href="{{ url('guide', args=[trip_dest.id]) }}">
+                                <button type="button" class="btn ww-btn-primary">
+                                    Open health guide
+                                    <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+                                </button>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+        <div class="col-lg flex-column">
+            <div class="card ww-card ww-bg-warning h-100 p-3">
+                <div class="card-body">
+                    <p class="text-uppercase card-text">
+                        <span class="material-symbols-outlined mx-1" aria-hidden="true">calendar_clock</span>
+                        <span class="ww-text-warning fw-semibold">A little preparation goes a long way</span>
+                    </p>
+                    <h3 class="card-title fw-semibold mb-3">Make room for a pre-travel check-in</h3>
+                    <p class="card-text">Aim to see a travel-health professional 4-6 weeks before departure. Leaving sooner? A visit can still help.</p>
+                    <p class="card-text">
+                        <a href="{{ url('checklist') }}" class="ww-text-primary fw-semibold">
+                            Start your personal checklist
+                            <span class="material-symbols-outlined">arrow_forward</span>
+                        </a>
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    {% endif %}
+
+    <div class="row d-flex mb-3 align-items-baseline">
+        <div class="col text-start">
+            <span class="h2 fw-semibold">Somewhere worth preparing for</span>
+        </div>
+
+        <div class="col text-end">
+            <a href="{{ url('discover') }}" class="ww-text-primary text-end">
+                Explore all destinations <span class="material-symbols-outlined align-bottom" aria-hidden="true">arrow_outward</span>
+            </a>
+        </div>
+    </div>
+
+    <div class="row d-flex mb-3">
+        {% for country_name, image_src, alt, description, id in guide_previews %}
+        <div class="col flex-column mb-3 mb-lg-0">
+            <div class="card ww-card h-100">
+                <img src="{{ static(image_src) }}" class="img img-fluid card-img-top h-75 object-fit-cover" alt="{{alt}}"/>
+
+                <div class="card-body">
+                    <a href="{{ url('guide', args=[id]) }}" class="ww-text-primary">
+                        <div class="card-title col row d-flex align-items-baseline">
+                            <div class="col text-start">
+                                <h3 class="fw-semibold">{{country_name}}</h3>
+                            </div>
+
+                            <div class="col text-end">
+                                <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+                            </div>
+                        </div>
+                    </a>
+
+                    <p class="card-text ww-muted">{{description}}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

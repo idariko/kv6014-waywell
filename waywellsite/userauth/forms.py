@@ -12,8 +12,8 @@ class LoginForm(Form):
     def set_invalid_flag_true(self):
         self.invalid = True
 
-    email = EmailField(label="Email", widget=EmailInput(attrs={"class": "form-control mb-3"}))
-    password = CharField(label="Password", widget=PasswordInput(attrs={"class": "form-control mb-3"}))
+    email = EmailField(label="Email", widget=EmailInput(attrs={"class": "form-control mb-3 bg-white"}))
+    password = CharField(label="Password", widget=PasswordInput(attrs={"class": "form-control mb-3 bg-white"}))
     invalid = False # if login fails due to user not existing
 
 class SignUpForm(Form):
@@ -31,11 +31,11 @@ class SignUpForm(Form):
     def set_passwords_dont_match_true(self):
         self.passwords_dont_match = True
 
-    name = CharField(label="Full name", widget=TextInput(attrs={"class": "form-control mb-3"}))
-    email = EmailField(label="Email", widget=EmailInput(attrs={"class": "form-control mb-3"}))
-    password = CharField(label="Password", widget=PasswordInput(attrs={"class": "form-control mb-3"}))
-    password_confirm = CharField(label="Confirm password", widget=PasswordInput(attrs={"class": "form-control mb-3"}))
-    agree_check = BooleanField(label="I agree to the Terms of Service and Privacy Policy", widget=CheckboxInput(attrs={"class": "form-check mb-3"}))
+    name = CharField(label="Full name", widget=TextInput(attrs={"class": "form-control mb-3 bg-white"}))
+    email = EmailField(label="Email", widget=EmailInput(attrs={"class": "form-control mb-3 bg-white"}))
+    password = CharField(label="Password", widget=PasswordInput(attrs={"class": "form-control mb-3 bg-white"}))
+    password_confirm = CharField(label="Confirm password", widget=PasswordInput(attrs={"class": "form-control mb-3 bg-white"}))
+    agree_check = BooleanField(label="I agree to the Terms of Service and Privacy Policy", widget=CheckboxInput(attrs={"class": "form-check-input mb-3"}))
 
     already_exists = False # flag true if an account already exists with that email
     passwords_dont_match = False # flag true if password and password_confirm don't match
@@ -44,7 +44,7 @@ class VerifyForm(Form):
     def clean_input(self):
         return self.cleaned_data["code"]
 
-    code = CharField(label="Verification Code", widget=TextInput(attrs={"class": "form-control mb-3"}))
+    code = CharField(label="Verification Code", widget=TextInput(attrs={"class": "form-control mb-3 bg-white"}))
 
 # for admin site
 class CustomUserCreationForm(UserCreationForm):
