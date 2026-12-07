@@ -1,4 +1,78 @@
 {% extends "base_dashboard.html" %}
+{% block additional_styling %}
+.ck-card {
+  background: #fff;
+  border: 1px solid
+  #dbe5de;
+  border-radius: 16px; }
+
+.ck-filter {
+  background: #eef2ec;
+  color: #145b50;
+  border: 1px solid transparent;
+  border-radius: 20px;
+  font-size: .8rem;
+  font-weight: 600;
+}
+
+.ck-filter[aria-pressed="true"] {
+  background: #dcebe1;
+  border-color: #a3c1ae;
+}
+
+.ck-item {
+  display: flex;
+  align-items: flex-start;
+  gap: .65rem;
+  padding: .8rem 0;
+  border-top: 1px solid #dbe5de;
+}
+
+.ck-item label {
+  cursor: pointer;
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: .9rem;
+}
+
+.ck-icon {
+  font-size: 1.25rem;
+  color: #32746a;
+  vertical-align: middle;
+}
+
+.ck-progress {
+  height: 7px; background: #32635c;
+}
+
+.ck-progress .progress-bar {
+  background: #e0ef9b;
+  transition: width .2s;
+}
+
+.ck-reminder {
+  border: 1px dashed #cbd9cf;
+  border-radius: 12px;
+  text-align: left;
+  width: 100%;
+  background: transparent;
+}
+
+.ck-reminder:hover,
+.ck-reminder:focus {
+  border-color: #103f3b;
+  background: #fff;
+}
+
+.ck-card h2 {
+  font-size: 1rem;
+}
+
+.ck-card[hidden], .ww-checklist [hidden] {
+  display: none !important;
+}
+{% endblock %}
 {% block content %}
 <section class="ww-checklist py-3 px-xl-3" id="travel-checklist" aria-labelledby="checklist-heading">
   <header class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
@@ -29,7 +103,7 @@
           </div>
       </div>
   </div>
-  <form id="ck-trip-form" class="ww-card bg-white p-3 mb-4" hidden>
+  <form id="ck-trip-form" class="ww-card ww-bg-lightest p-3 mb-4" hidden>
     <div class="row g-3">
       <div class="col-sm-6"><label for="ck-city-input" class="form-label">City</label><input id="ck-city-input" class="form-control" required maxlength="80"></div>
       <div class="col-sm-6"><label for="ck-country-input" class="form-label">Country</label><input id="ck-country-input" class="form-control" required maxlength="80"></div>
@@ -52,12 +126,6 @@
   <p class="ww-muted small" id="ck-storage" hidden role="status">Browser storage is unavailable. Changes will last only until this page is closed or refreshed.</p>
   <div class="row g-4 align-items-start">
     <div class="col-12 col-xl-9">
-      {% set groups = [
-        ('documents', 'description', 'Documents & peace of mind', [('passport','Passport & travel documents','Copies saved securely, online and offline.',true),('insurance','Travel medical insurance','Check activities, care and evacuation cover.',true),('contacts','Emergency contacts','Save local services, insurer and embassy.',false)]),
-        ('clinician','stethoscope','Your clinician, your plan',[('records','Gather your health records','Vaccine history and current medication list.',true),('consultation','Book a pre-travel consultation','Aim for 4–6 weeks before departure.',false),('vaccines','Review clinician-advised vaccines','Confirm a personal plan and timing.',false),('antibiotics','Review clinician-advised antibiotics and other creams','Confirm a personal plan and timing.',false)]),
-        ('medicines','medical_services','Medicines & first aid',[('firstaid','Pack a first-aid kit','Dressings, antiseptic and rehydration supplies.',true),('prescriptions','Prepare regular prescriptions','Original packaging and prescription copies.',false),('rules','Check medication travel rules','Verify import and storage requirements.',false)]),
-        ('prevention','verified_user','Everyday prevention',[('sun','Pack sun & bite protection','Sunscreen, repellent and covering layers.',true),('food','Plan safer food & water','Hand hygiene and safe drinking water.',false),('advice','Recheck official health advice','CDC, WHO and destination authorities.',false)])
-      ] %}
       <div class="row g-3" id="ck-groups">
         {% for group_id, icon, heading, items in groups %}
         <div class="col-12 col-lg-6 ck-group" data-group="{{ group_id }}">
@@ -92,28 +160,32 @@
       </form>
     </div>
     <aside class="col-12 col-xl-3" aria-label="Preparation summary">
-      <div class="ck-dark p-3 p-xxl-4 mb-3">
-        <p class="small fw-semibold text-uppercase" style="color:#e0ef9b">One step at a time</p>
-        <p class="mb-3"><span class="display-5" id="ck-ready">5</span> <span class="ww-muted">of <span id="ck-total">13</span> ready</span></p>
+      <div class="ww-card border-0 ww-bg-primary p-3 p-xxl-4 mb-3">
+        <p class="small fw-semibold text-uppercase ww-text-highlight">One step at a time</p>
+        <p class="mb-3"><span class="display-5 text-white fw-semibold" id="ck-ready">5</span> <span class="ww-text-primary-muted fw-semibold">of <span id="ck-total">13</span> ready</span></p>
         <div class="progress ck-progress mb-3" id="ck-progress" role="progressbar" aria-label="Checklist completion" aria-valuemin="0" aria-valuemax="100" aria-valuenow="38"><div class="progress-bar" style="width:38.46%"></div></div>
-        <p class="ww-muted" id="ck-motivation">A good start. Eight small steps left to help you feel more prepared.</p>
-        <p class="ww-muted small mb-0">This is task progress, not a medical clearance or risk score.</p>
+        <p class="ww-text-primary-muted " id="ck-motivation">A good start. Eight small steps left to help you feel more prepared.</p>
+        <p class="ww-text-primary-muted small mb-0">This is task progress, not a medical clearance or risk score.</p>
       </div>
       <div class="ww-card ww-bg-warning p-3 p-xxl-4 mb-3">
-        <p class="small fw-semibold" style="color:#8a611c">Suggested next step</p>
+        <p class="small fw-semibold ww-text-warning">Suggested next step</p>
         <h2 class="h5 fw-bold">Put a travel-health visit on your calendar.</h2>
         <p class="ww-muted">Your clinician can help with vaccines, prescription planning and advice for your destination. Ideally book 4–6 weeks before departure.</p>
-        <a class="ck-link" href="{{ url('calendar') }}">View travel calendar ↗</a>
+        <a class="ww-text-primary small fw-semibold" href="{{ url('calendar') }}">
+          View travel calendar <span class="material-symbols-outlined fs-5" aria-hidden="true">arrow_outward</span>
+        </a>
       </div>
-      <div class="ck-guide p-3 p-xxl-4">
-        <span class="material-symbols-outlined ck-icon mb-2" aria-hidden="true">map</span>
+      <div class="ww-card ww-bg-info border-0 p-3 p-xxl-4">
+        <span class="material-symbols-outlined mb-3" aria-hidden="true">map</span>
         <h2 class="h6 fw-bold">Keep your guide close.</h2>
         <p class="ww-muted">Revisit your destination's prevention tips and verify official advice before you go.</p>
-        <a class="ck-link" href="{{ url('discover') }}">Find your destination guide →</a>
+        <a class="ww-text-primary small fw-semibold" href="{{ url('discover') }}">
+          Find your destination guide <span class="material-symbols-outlined fs-5" aria-hidden="true">arrow_forward</span>
+        </a>
       </div>
     </aside>
   </div>
-  <noscript><p class="ww-muted mt-3">Enable JavaScript for progress tracking, personal reminders and export.</p></noscript>
+  <noscript><p class="ww-muted small mt-3">Enable JavaScript for progress tracking, personal reminders and export.</p></noscript>
 </section>
 <script src="{{ static('custom/ck_and_trips.js') }}"></script>
 {% endblock %}

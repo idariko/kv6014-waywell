@@ -121,6 +121,12 @@ def my_checklist(request):
     return render(request, "dashboard/my_checklist.html", context={
         "title": "My Checklist",
         "trip_dest": trip_dest,
+        "groups": [
+        ('documents', 'description', 'Documents & peace of mind', [('passport','Passport & travel documents','Copies saved securely, online and offline.', True),('insurance','Travel medical insurance','Check activities, care and evacuation cover.', True),('contacts','Emergency contacts','Save local services, insurer and embassy.', False)]),
+        ('clinician','stethoscope','Your clinician, your plan',[('records','Gather your health records','Vaccine history and current medication list.', True),('consultation','Book a pre-travel consultation','Aim for 4–6 weeks before departure.', False),('vaccines','Review clinician-advised vaccines','Confirm a personal plan and timing.', False),('antibiotics','Review clinician-advised antibiotics and other creams','Confirm a personal plan and timing.', False)]),
+        ('medicines','medical_services','Medicines & first aid',[('firstaid','Pack a first-aid kit','Dressings, antiseptic and rehydration supplies.', True),('prescriptions','Prepare regular prescriptions','Original packaging and prescription copies.', False),('rules','Check medication travel rules','Verify import and storage requirements.', False)]),
+        ('prevention','verified_user','Everyday prevention',[('sun','Pack sun & bite protection','Sunscreen, repellent and covering layers.', True),('food','Plan safer food & water','Hand hygiene and safe drinking water.', False),('advice','Recheck official health advice','CDC, WHO and destination authorities.', False)])
+      ],
     })
 
 @login_required(login_url="/auth/login/")

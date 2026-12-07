@@ -38,7 +38,7 @@
                     <span class="ww-muted">Live feed not connected</span>
                 </div>
                 {% for symbol, category, name, description, link in sources %}
-                <a class="ww-card bg-white ww-source p-3 mb-3" href="{{ link }}" target="_blank" rel="noopener noreferrer">
+                <a class="ww-card ww-bg-lightest ww-link-card align-items-start p-3 mb-3" href="{{ link }}" target="_blank" rel="noopener noreferrer">
                     <span class="material-symbols-outlined ww-icon" aria-hidden="true">{{ symbol }}</span>
                     <div class="flex-grow-1">
                         <p class="small fw-semibold mb-1">{{ category }}</p>
@@ -53,7 +53,7 @@
         </div>
 
         <div class="col-12 col-xl-5">
-            <section class="ww-card bg-white p-3 p-lg-4" aria-labelledby="report-heading">
+            <section class="ww-card ww-bg-lightest p-3 p-lg-4" aria-labelledby="report-heading">
                 <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
                     <h2 id="report-heading" class="h5 fw-bold mb-0">Report a situation</h2>
                     <span class="badge rounded-pill" style="background:#e8f0e9;color:#24645c">Demo</span>
