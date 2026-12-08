@@ -5,6 +5,9 @@ from django.core.exceptions import BadRequest
 from django.views.decorators.debug import sensitive_variables, sensitive_post_parameters
 from django.views.decorators.csrf import csrf_protect, requires_csrf_token
 from .models import User
+from django.core.exceptions import ValidationError
+from django.contrib.auth.password_validation import MinimumLengthValidator, CommonPasswordValidator, UserAttributeSimilarityValidator
+from .validators import SpecialPasswordValidator
 from . import forms
 
 # Create your views here.
@@ -61,11 +64,28 @@ def signup(request):
                 form.set_already_exists_true()
                 invalid_input = True
 
+            # check passwords match
             if password != password_confirm:
                 form.set_passwords_dont_match_true()
                 invalid_input = True
 
-            if invalid_input:
+            # check for weak password
+            try:
+                SpecialPasswordValidator().validate(password)
+            except ValidationError:
+                form.set_password_problem_true("alphanumeric_only")
+
+            try:
+                MinimumLengthValidator().validate(password)
+            except ValidationError:
+                form.set_password_problem_true("too_short")
+
+            try:
+                CommonPasswordValidator().validate(password)
+            except ValidationError:
+                form.set_password_problem_true("common")
+
+            if invalid_input or form.password_invalid:
                 return render(request, "auth/signup.html", context = {
                     "title": "Sign up",
                     "form": form,

@@ -1,7 +1,7 @@
 {% extends "base_auth.html" %}
 {% block content %}
 <div class="container d-flex h-100">
-    <div class="p-5 m-auto">
+    <div class="p-5 m-auto col-lg-6">
         <h2 class="h3">Create your account</h2>
         <p>Start planning meaningful journeys with Waywell</p>
         <form method="post" action="{{ url('signup') }}">
@@ -18,7 +18,43 @@
             </div>
             {% endif %}
 
-            {{ form }}
+            {% if form.password_invalid %}
+            <div class="alert ww-bg-danger" role="alert">
+                Password is too weak.
+            </div>
+            {% endif %}
+
+            {{ form.name.label }}
+            {{ form.name }}
+
+            {{ form.email.label }}
+            {{ form.email}}
+
+            {{ form.password.label }}
+            {{ form.password }}
+
+            <div class="card ww-card-sharp ww-bg-info ww-text-primary small mx-auto mb-2 px-1 pt-1">
+                <div class="card-body">
+                    <p class="card-title fw-semibold">Password requirements:</p>
+                    <ul class="list-unstyled">
+                        <li class="p-1">
+                            Must contain letters, numbers and special characters (e.g. @!$&).
+                        </li>
+                        <li class="p-1">
+                            Must be at least 8 characters long.
+                        </li>
+                        <li class="p-1">
+                            Must not be common.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            {{ form.password_confirm.label }}
+            {{ form.password_confirm }}
+
+            <label for="agree_check" class="small">I agree to the Terms of Service and Privacy Policy</label>
+            {{ form.agree_check }}
 
             <div class="d-grid mb-3">
                 <button type="submit" class="btn ww-btn-highlight-dark mb-3">Create account</button>

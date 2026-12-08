@@ -1,9 +1,10 @@
 /* variables */
 :root[ww-theme="light"] {
     --ww-base: #f7f8f4;
-    --ww-sidebar-base: #103f3b;
-    --ww-sidebar-text: #fff;
     --ww-base-text: #103f3b;
+
+    --ww-sidebar-base: #103f3b;
+    --ww-sidebar-text: #aac3bc;
 
     --ww-primary: #103f3b;
     --ww-btn-primary-text: #fff;
@@ -50,16 +51,17 @@
 
 :root[ww-theme="dark"] {
     --ww-base: #0e120d;
-    --ww-sidebar-base: #171e17;
-    --ww-sidebar-text: #bad68f;
     --ww-base-text: #bad68f;
+
+    --ww-sidebar-base: #171e17;
+    --ww-sidebar-text: #c3ccb5;
 
     --ww-primary: #bad68f;
     --ww-btn-primary-text: #162017;
-    --ww-btn-primary-hover: #29625a;
+    --ww-btn-primary-hover: #296240;
     --ww-btn-primary-text-hover: #fff;
 
-    --ww-primary-muted: #bfccb5;
+    --ww-primary-muted: #c3ccb5;
 
     --ww-secondary: #171e17;
 
@@ -81,7 +83,7 @@
 
     --ww-highlight-dark: #185034;
     --ww-btn-highlight-dark-text: #fff;
-    --ww-btn-highlight-dark-hover: #287d5b;
+    --ww-btn-highlight-dark-hover: #287d4a;
     --ww-btn-highlight-dark-text-hover: #fff;
 
     --ww-info: #242c24;
@@ -345,17 +347,27 @@ dialog {
     color:#153d3b;
 }
 
+/* auth sidebar */
+#sidebar-auth {
+    background-color: var(--ww-secondary);
+    color: var(--ww-base-text);
+}
+
+#sidebar-auth a {
+    color: var(--ww-base-text);
+}
+
 /* dashboard sidebar */
-#sidebar {
+#sidebar-db {
     background-color: var(--ww-sidebar-base);
     color: var(--ww-sidebar-text);
 }
 
-#sidebar a {
+#sidebar-db a {
     color: var(--ww-sidebar-text);
 }
 
-#sidebar .sb-nav .nav-item {
+#sidebar-db .sb-nav .nav-item {
     width: 100%;
     margin-bottom: 0.4em;
     padding: 0.3em;
@@ -364,32 +376,32 @@ dialog {
     transition: border-color .15s;
 }
 
-#sidebar .sb-nav .nav-item:hover,
-#sidebar .sb-nav .nav-item:focus {
+#sidebar-db .sb-nav .nav-item:hover,
+#sidebar-db .sb-nav .nav-item:focus {
     background-color: var(--ww-btn-primary-hover);
     border: 1px solid var(--ww-highlight);
 }
 
-#sidebar .sb-nav .nav-item.active {
+#sidebar-db .sb-nav .nav-item.active {
     background-color: var(--ww-btn-primary-hover);
 }
 
-#sidebar .sb-nav .nav-item.active a {
+#sidebar-db .sb-nav .nav-item.active a {
     color: var(--ww-btn-primary-text-hover);
 }
 
-#sidebar .sb-nav a {
+#sidebar-db .sb-nav a {
     color: var(--ww-primary-muted);
 }
 
-#sidebar .sb-nav a:hover,
+#sidebar-db .sb-nav a:hover,
 #sidebar .sb-nav a:focus {
     color: var(--ww-btn-primary-text-hover);
 }
 
-#sidebar .sb-nav a:hover .material-symbols-outlined,
-#sidebar .sb-nav a:focus .material-symbols-outlined,
-#sidebar .sb-nav .active .material-symbols-outlined {
+#sidebar-db .sb-nav a:hover .material-symbols-outlined,
+#sidebar-db .sb-nav a:focus .material-symbols-outlined,
+#sidebar-db .sb-nav .active .material-symbols-outlined {
     color: var(--ww-highlight);
 }
 

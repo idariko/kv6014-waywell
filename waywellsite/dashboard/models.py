@@ -1,4 +1,5 @@
 from django.db.models import TextField, DateField, ForeignKey, CASCADE, Model, Index
+from django.contrib.postgres.fields import ArrayField
 from django.db.models.functions import Upper
 from django.db.models import F, Value
 from django.conf import settings
