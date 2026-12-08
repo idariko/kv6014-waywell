@@ -139,14 +139,3 @@ def calendar(request):
         "title": "Calendar",
         "trip_dest": trip_dest,
     })
-
-@login_required(login_url="/auth/login/")
-def settings(request):
-    return render(request, "dashboard/settings.html", context={
-        "title": "My Account",
-        "trip_dest": trip_dest,
-    })
-
-@login_required(login_url="/auth/login/")
-def settings_redirect(request):
-    return redirect("settings.html")
