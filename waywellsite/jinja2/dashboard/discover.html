@@ -52,7 +52,7 @@
     {% if request.user.is_authenticated %}
     <div class="row d-flex mb-5">
         <div class="col-lg flex-column">
-            <div class="card ww-card h-100 p-3">
+            <div class="card ww-card ww-bg-lightest h-100 p-3">
                 <div class="card-body">
                     <div class="row">
                         <div class="col">
@@ -133,7 +133,7 @@
     <div class="row d-flex mb-3">
         {% for country_name, image_src, alt, description, id in guide_previews %}
         <div class="col flex-column mb-3 mb-lg-0">
-            <div class="card ww-card h-100">
+            <div class="card ww-card ww-bg-lightest h-100">
                 <img src="{{ static(image_src) }}" class="img img-fluid card-img-top h-75 object-fit-cover" alt="{{alt}}"/>
 
                 <div class="card-body">

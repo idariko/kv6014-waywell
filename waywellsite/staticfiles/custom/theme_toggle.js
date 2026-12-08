@@ -12,6 +12,7 @@ if (!localStorage.hasOwnProperty("ww-theme")) {
 }
 
 root.setAttribute("ww-theme", localStorage["ww-theme"]);
+themeInput.value = localStorage["ww-theme"];
 
 function switchTheme() {
   localStorage["ww-theme"] = themeInput.value;
