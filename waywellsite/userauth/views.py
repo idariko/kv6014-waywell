@@ -31,14 +31,14 @@ def user_login(request):
             else:
                 form.set_invalid_flag_true()
 
-                return render(request, "login.html", context={
+                return render(request, "auth/login.html", context={
                     "title": "Login",
                     "form": form,
                 })
     else:
         form = forms.LoginForm()
 
-    return render(request, "login.html", context= {
+    return render(request, "auth/login.html", context= {
         "title": "Login",
         "form": form,
     })
@@ -66,7 +66,7 @@ def signup(request):
                 invalid_input = True
 
             if invalid_input:
-                return render(request, "signup.html", context = {
+                return render(request, "auth/signup.html", context = {
                     "title": "Sign up",
                     "form": form,
                 })
@@ -79,7 +79,7 @@ def signup(request):
     else:
         form = forms.SignUpForm()
 
-    return render(request, "signup.html", context = {
+    return render(request, "auth/signup.html", context = {
         "title": "Sign up",
         "form": form,
     })
@@ -105,7 +105,7 @@ def verify(request):
 
     email_verif = f"{email[0]}***@{email.split('@')[1]}"
 
-    return render(request, "verify.html", context = {
+    return render(request, "auth/verify.html", context = {
         "title": "Verify",
         "form": form,
         "email": email_verif
@@ -117,7 +117,7 @@ def signup_success(request):
 
     request.session.delete("verify_email")
 
-    return render(request, "signup_success.html", context = {
+    return render(request, "auth/signup_success.html", context = {
         "title": "Sign up",
     })
 

@@ -1,0 +1,258 @@
+{% extends "base_dashboard.html" %}
+{% block additional_styling %}
+.cal-eyebrow {
+    color:#286f60;
+    font-size:.75rem;
+    font-weight:600;
+    letter-spacing:.03em;
+}
+
+.cal-card {
+    background: var(--ww-lightest);
+    border:1px solid #e2e9e3;
+    border-radius:14px;
+}
+
+.cal-toggle {
+    background:#edf2ed;
+    border-radius:8px;
+    padding:3px;
+    display:inline-flex;
+    gap:3px;
+}
+
+.cal-toggle button {
+    border:1px solid transparent;
+    border-radius:6px;
+    background:transparent;
+    color:#526b66;
+    min-width:70px;
+    padding:.35rem .9rem;
+    font-size:.8rem;
+    font-weight:600;
+}
+
+.cal-toggle button[aria-pressed="true"] {
+    background:white;
+    border-color:#dbe5de;
+    color:#153d3b;
+}
+
+.cal-scroll {
+    overflow-x:auto;
+}
+
+.cal-grid {
+    display:grid;
+    grid-template-columns:repeat(7,minmax(0,1fr));
+    gap:4px;
+    min-width:560px;
+}
+
+.cal-weekday {
+    padding:.5rem .3rem;
+    text-transform:uppercase;
+    font-size:.68rem;
+    color:#526b66;
+    font-weight:600;
+}
+
+.cal-cell {
+    min-height:116px;
+    background:#f3f6f3;
+    border-radius:6px;
+    padding:.35rem;
+    min-width:0;
+}
+
+.cal-cell.outside {
+    background:#f7f8f6;
+}
+
+.cal-cell.outside .cal-day {
+    color:#85958e;
+}
+
+.cal-week .cal-cell {
+    min-height:245px;
+}
+
+.cal-day {
+    display:block;
+    width:100%;
+    border:0;
+    background:transparent;
+    text-align:left;
+    color:#153d3b;
+    font-size:.8rem;
+    font-weight:600;
+    padding:.2rem .25rem .4rem;
+    border-radius:4px;
+}
+
+.cal-day:hover {
+    background:#e4ede7;
+    outline: 1px solid #103f3b;
+}
+
+.cal-event {
+    display:block;
+    width:100%;
+    border:0;
+    border-radius:5px;
+    text-align:left;
+    padding:.45rem .35rem;
+    margin-bottom:.25rem;
+    font-size:.74rem;
+    line-height:1.3;
+    min-height:40px;
+    color:#103f3b;
+    overflow-wrap:anywhere;
+}
+
+.cal-event:hover {
+    outline:1px solid #103f3b;
+}
+
+/* these use unique colours */
+.cal-travel {
+    background:#d3e8de;
+}
+
+.cal-stay {
+    background:#e5e3f7;
+}
+
+.cal-activity {
+    background:#f8e8d5;
+}
+
+.cal-reminder {
+    background:#dbeaf5;
+}
+/* these use unique colours */
+
+.cal-dot {
+    width:12px;
+    height:12px;
+    border-radius:3px;
+    flex:none;
+}
+
+.cal-upcoming {
+    border: 1px solid #e8f0e9;
+    background: #f8faf8;  */ note: text-light */
+    border-radius:8px;
+    width:100%;
+    text-align:left;
+    color:#153d3b;
+    padding:.7rem;
+    display:flex;
+    gap:.75rem;
+    align-items:flex-start;
+}
+
+.cal-upcoming:hover {
+    background: #e8f0e9; /* note: same as btn-light hover */
+}
+
+.cal-date {
+    font-size:.72rem;
+    font-weight:700;
+    min-width:50px;
+    white-space:nowrap;
+}
+
+.cal-panel {
+    max-width:340px;
+}
+
+.cal-board {
+    max-width:900px;
+}
+
+.ww-calendar [hidden] {
+    display:none !important;
+}
+
+@media(max-width:767px){
+    .ww-calendar .cal-cell{
+          min-height:95px;
+    }
+
+    .ww-calendar .cal-panel{
+          max-width:100%;
+    }
+
+    .ww-calendar .cal-grid{
+          min-width:530px;
+    }
+}
+{% endblock %}
+{% block content %}
+<section id="waywell-calendar" class="ww-calendar py-3 px-xl-3" aria-labelledby="cal-heading">
+  <p class="small fw-semibold text-uppercase mb-2">Your travel planner</p>
+  <h1 id="cal-heading" class="h2 fw-bold mb-2">Travel calendar</h1>
+  <p class="ww-muted mb-3">Plan your journey, activities, bookings and important reminders in one place.</p>
+
+  <button type="button" class="btn ww-btn-highlight-dark btn-sm px-4 py-2 mb-4" id="cal-add">+ Add event</button>
+  <div class="cal-card p-3 d-flex align-items-center justify-content-between flex-wrap gap-3 mb-3">
+    <div class="row d-flex align-items-center gap-2 flex-wrap w-75">
+      <div class="col-md-3 flex-column">
+        <h2 id="cal-period" class="h5 fw-semibold mb-0 me-2" aria-live="polite">January 2027</h2>
+      </div>
+
+      <div class="col flex-column">
+        <button type="button" class="btn ww-btn-light" id="cal-prev" aria-label="Previous period">
+          <span class="material-symbols-outlined fs-6">arrow_back_ios</span>
+        </button>
+
+        <button type="button" class="btn ww-btn-light" id="cal-next" aria-label="Next period">
+          <span class="material-symbols-outlined fs-6">arrow_forward_ios</span>
+        </button>
+      </div>
+    </div>
+    <div class="cal-toggle" role="group" aria-label="Calendar view">
+      <button type="button" id="cal-month" aria-pressed="true">Month</button>
+      <button type="button" id="cal-week" aria-pressed="false">Week</button>
+    </div>
+  </div>
+  <div class="cal-card cal-board p-3 mb-4">
+    <div class="cal-scroll" tabindex="0" aria-label="Calendar dates, scroll horizontally on small screens">
+      <div class="cal-grid" id="cal-grid" aria-label="Calendar"></div>
+    </div>
+  </div>
+  <div class="cal-card cal-panel p-3 mb-3">
+    <h2 class="h6 fw-bold mb-1">Upcoming events</h2>
+    <p class="ww-muted mb-3">Your next travel milestones</p>
+    <div class="d-grid gap-2" id="cal-upcoming"></div>
+  </div>
+  <div class="cal-card cal-panel p-3 mb-4">
+    <h2 class="h6 fw-bold mb-3">Event categories</h2>
+    <div class="d-grid gap-3 small">
+      <div class="d-flex align-items-center gap-2"><span class="cal-dot cal-travel"></span>Travel &amp; transport</div>
+      <div class="d-flex align-items-center gap-2"><span class="cal-dot cal-stay"></span>Accommodation</div>
+      <div class="d-flex align-items-center gap-2"><span class="cal-dot cal-activity"></span>Activities</div>
+      <div class="d-flex align-items-center gap-2"><span class="cal-dot cal-reminder"></span>Personal reminders</div>
+    </div>
+  </div>
+  <p class="ww-muted small">Select a date to plan activities or add an event to your trip. Select an event to edit it.</p>
+  <p id="cal-status" class="small" role="status"></p>
+  <dialog id="cal-dialog" aria-labelledby="cal-dialog-heading">
+    <form id="cal-form">
+      <h2 id="cal-dialog-heading" class="h5 fw-bold mb-3">Add event</h2>
+      <div class="mb-3"><label class="form-label small fw-semibold" for="cal-name">Event title *</label><input class="form-control" id="cal-name" required maxlength="100" placeholder="e.g. Flight booking"></div>
+      <div class="mb-3"><label class="form-label small fw-semibold" for="cal-date">Date *</label><input class="form-control" type="date" id="cal-date" min="1900-01-01" max="9999-12-31" required></div>
+      <div class="mb-3"><label class="form-label small fw-semibold" for="cal-category">Category *</label><select class="form-select" id="cal-category" required><option value="travel">Travel &amp; transport</option><option value="stay">Accommodation</option><option value="activity">Activities</option><option value="reminder">Personal reminders</option></select></div>
+      <div class="mb-3"><label class="form-label small fw-semibold" for="cal-notes">Notes (optional)</label><textarea class="form-control" id="cal-notes" rows="3" maxlength="300" placeholder="Add details for your trip"></textarea></div>
+      <p class="ww-muted small">Events are saved locally in this browser, not to your account. Avoid entering sensitive information.</p>
+      <div class="d-flex gap-2 flex-wrap">
+        <button type="button" class="btn ww-btn-outline-danger btn-sm me-auto" id="cal-delete" hidden>Delete event</button>
+        <button type="button" class="btn ww-btn-light ms-auto" id="cal-cancel">Cancel</button>
+        <button type="submit" class="btn ww-btn-highlight-dark btn-sm">Save event</button>
+      </div>
+    </form>
+  </dialog>
+</section>
+<script src="{{ static('custom/calendar.js') }}"></script>
+{% endblock %}

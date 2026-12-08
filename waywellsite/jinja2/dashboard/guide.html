@@ -1,0 +1,248 @@
+{% extends "base_dashboard.html" %}
+{% block content %}
+<section class="my-3 px-xl-3">
+    {% if request.user.is_authenticated %}
+    <div class="row d-flex mb-3">
+       <div class="card ww-card-sharp ww-bg-lightest ww-muted">
+          <div class="card-body row">
+              <p class="card-text col my-auto">
+                  <span class="material-symbols-outlined" style="margin-right: 0.5em" aria-hidden="true">travel</span>
+                  <span class="fw-semibold ww-text-primary mx-3" id="ck-city">{{ trip_dest.city }}</span>
+                  <span id="ck-country">{{ trip_dest.country }}</span>
+                  <span style="border-right: solid 1px #526b66; margin: 0 1em"></span>
+                  <span class="ck-dates">{{ trip_dest.date }} • {{ trip_dest.nights }} nights {{ trip_dest.travelers }} traveler</span>
+              </p>
+          </div>
+       </div>
+    </div>
+    {% endif %}
+
+    <div class="row d-flex mb-3">
+        <div class="card ww-card ww-bg-info border-0 p-3 ww-text-primary">
+            <div class="row d-flex">
+                <div class="col-lg flex-column">
+                    <div class="card-body">
+                        <h2 class="h6 card-title text-uppercase fw-semibold mb-4 ps-1">Your health guide</h2>
+                        <h3 class="card-text fw-bold mb-4">{{ country_name }}</h3>
+                        <p class="card-text ww-muted">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Donec et ultrices elit, vitae imperdiet nibh. Phasellus pharetra elit eget ipsum dignissim molestie. Fusce placerat risus sit amet lectus pellentesque efficitur.</p>
+                    </div>
+                </div>
+
+                <div class="col-lg flex-column">
+
+                    <img src="{{ static(static_filepath) }}" class="img card-img" alt=""/>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row d-flex">
+        <nav aria-label="Guide navigation">
+            <ul class="nav nav-tabs mb-2" id="tabs">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="overview-tab" data-bs-toggle="tab" data-bs-target="#overview-pane">Overview</button>
+                </li>
+
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="vaccinations-tab" data-bs-toggle="tab" data-bs-target="#vaccinations-pane">Vaccinations</button>
+                </li>
+
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="kit-tab" data-bs-toggle="tab" data-bs-target="#kit-pane">Medicines and Kit</button>
+                </li>
+
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="stay-well-tab" data-bs-toggle="tab" data-bs-target="#stay-well-pane">Staying Well</button>
+                </li>
+
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="trusted-sources-tab" data-bs-toggle="tab" data-bs-target="#trusted-sources-pane">Trusted Sources</button>
+                </li>
+            </ul>
+        </nav>
+        <hr>
+
+        <div class="tab-content" id="tab-content">
+            <div class="tab-pane fade show active" id="overview-pane" role="tabpanel" aria-labelledby="overview-tab" tabindex="0">
+                <div class="row d-flex p-3 mb-3">
+                    <div class="col-lg-8 flex-column">
+                        <div class="card ww-card ww-bg-lightest ww-text-primary p-3 p-xxl-4 mb-3">
+                            <div class="card-body">
+                                <h2 class="h3 card-title fw-semibold mb-3">
+                                    <span class="material-symbols-outlined" style="font-size: 1.2em" aria-hidden="true">vaccines</span>
+                                    Vaccinations to discuss
+                                </h2>
+
+                                <p class="ww-muted">Your health history, route and activities matter. These are discussion prompts, not a personalized vaccine recommendation.</p>
+
+                                <hr>
+
+                                <p class="badge rounded-pill ww-bg-info ww-text-highlight-dark" aria-hidden="true">Routine</p>
+                                <h3 class="h5 fw-semibold">Review your routine protection</h3>
+                                <p class="ww-muted">Ask whether routine vaccines, such as measles, tetanus and influenza, are up to date.</p>
+
+                                <hr>
+
+                                <p class="badge rounded-pill ww-bg-info ww-text-highlight-dark" aria-hidden="true">Recommended to discuss</p>
+                                <h3 class="h5 fw-semibold">Consider destination-specific protection</h3>
+                                <p class="ww-muted">Discuss hepatitis A, typhoid and other vaccines based on your itinerary, activities and health.</p>
+
+                                <hr>
+
+                                <p class="badge rounded-pill ww-bg-warning ww-text-warning" aria-hidden="true">Verify entry requirements</p>
+                                <h3 class="h5 fw-semibold">Check the rules for your full route</h3>
+                                <p class="ww-muted">Requirements may depend on transit and countries visited. Verify with official destination authorities; none are asserted here.</p>
+                            </div>
+                        </div>
+
+                        <div class="card ww-card ww-bg-lightest ww-text-primary p-3 p-xxl-4 mb-3">
+                            <div class="card-body">
+                                <h2 class="h3 card-title fw-semibold mb-3">
+                                    <span class="material-symbols-outlined" style="font-size: 1.2em" aria-hidden="true">medical_services</span>
+                                    A thoughtfully packed medical kit
+                                </h2>
+                                <ul class="list-unstyled mb-4">
+                                    <li class="card-text mb-3">
+                                        <p class="fw-semibold mb-0">
+                                            <span class="material-symbols-outlined" aria-hidden="true">pill</span> Your regular prescriptions
+                                        </p>
+
+                                        <p class="ww-muted ps-4">
+                                            Carry enough for your trip in original labeled packaging, plus a prescription copy. Check medicine import restrictions before travel.
+                                        </p>
+                                    </li>
+
+                                    <li class="card-text mb-3">
+                                        <p class="fw-semibold mb-0">
+                                            <span class="material-symbols-outlined" aria-hidden="true">health_and_safety</span> Itinerary-specific medicines
+                                        </p>
+
+                                        <p class="ww-muted ps-4">
+                                            Ask a clinician whether malaria prevention or other medicines are appropriate for the exact places you will visit. Do not self-prescribe.
+                                        </p>
+                                    </li>
+
+                                    <li class="card-text mb-3">
+                                        <p class="fw-semibold mb-0">
+                                            <span class="material-symbols-outlined" aria-hidden="true">healing</span> Everyday essentials
+                                        </p>
+
+                                        <p class="ww-muted ps-4">
+                                            Pack dressings, antiseptic, oral rehydration supplies and any clinician-advised treatments. Keep essentials in your hand luggage.
+                                        </p>
+                                    </li>
+                                </ul>
+
+                                <button type="button" class="btn ww-btn-light" href="">Review in my checklist <span class="material-symbols-outlined">arrow_outward</span></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-lg flex-column">
+                        <div class="card ww-card ww-bg-warning ww-text-primary border-0 p-3 mb-3">
+                            <div class="card-body">
+                                <h2 class="h4 card-title mb-3 fw-semibold">
+                                    <span class="material-symbols-outlined" aria-hidden="true">sensors</span>
+                                    Before you go, check again
+                                </h2>
+
+                                <p class="mb-2 ww-text-warning ms-3 mb-3 fw-semibold">No live advisory feed</p>
+                                <p class="ww-muted mb-3">Health notices can change. This demo does not assess current outbreaks or destination risk. Check official updates before departure and during your trip.</p>
+
+                                <a href="https://wwwnc.cdc.gov/travel" class="ww-text-primary fw-semibold small" target="_blank">
+                                    <p>CDC Travelers’ Health <span class="material-symbols-outlined fs-5" aria-hidden="true">arrow_outward</span></p>
+                                </a>
+                                <a href="https://www.who.int/emergencies/disease-outbreak-news" class="ww-text-primary fw-semibold small" target="_blank">
+                                    <p>WHO health updates <span class="material-symbols-outlined fs-5" aria-hidden="true">arrow_outward</span></p>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="card ww-card ww-bg-lightest ww-text-primary p-3 mb-3">
+                            <div class="card-body">
+                                <h2 class="h4 card-title mb-3 fw-semibold">
+                                    Small habits. big difference.
+                                </h2>
+
+                                <ul class="list-unstyled">
+                                    <li class="mb-3 card-text">
+                                        <p class="fw-semibold mb-0">
+                                            <span class="material-symbols-outlined" aria-hidden="true">pest_control</span> Prevent mosquito bites
+                                        </p>
+
+                                        <p class="ww-muted ps-4">
+                                            Use repellent as labeled, cover up and choose screened or air-conditioned rooms.
+                                        </p>
+                                    </li>
+
+                                    <li class="mb-3 card-text">
+                                        <p class="fw-semibold mb-0">
+                                            <span class="material-symbols-outlined" aria-hidden="true">water_full</span> Food & water care
+                                        </p>
+
+                                        <p class="ww-muted ps-4">
+                                            Choose safe drinking water and freshly cooked food. Wash hands often.
+                                        </p>
+                                    </li>
+
+                                    <li class="mb-3 card-text">
+                                        <p class="fw-semibold mb-0">
+                                            <span class="material-symbols-outlined" aria-hidden="true">wb_sunny</span> Heat, roads & animals
+                                        </p>
+
+                                        <p class="ww-muted ps-4">
+                                            Plan shade and hydration, wear a helmet or seat belt, and avoid touching animals.
+                                        </p>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="card ww-card ww-bg-primary-dark p-3 mb-3">
+                            <div class="card-body">
+                                <p class="material-symbols-outlined ww-text-highlight" aria-hidden="true">stethoscope</p>
+                                <h2 class="h4 card-title text-white">
+                                    Your best next step? A conversation.
+                                </h2>
+
+                                <p class="card-text ww-text-primary-muted mb-3">Book a travel-health visit ideally 4–6 weeks before departure. Bring your route, vaccine record and medication list. A last-minute visit is still worthwhile.</p>
+
+                                <a href="" class="ww-text-highlight">
+                                    <p class="fw-semibold small">
+                                        Add consultation to checklist
+                                        <span class="material-symbols-outlined fs-5">arrow_forward</span>
+                                    </p>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-pane fade" id="vaccinations-pane" role="tabpanel" aria-labelledby="vaccinations-tab" tabindex="0">
+                <div class="row d-flex p-3 p-xxl-4">
+                    z
+                </div>
+            </div>
+
+            <div class="tab-pane fade p-3 p-xxl-4" id="kit-pane" role="tabpanel" aria-labelledby="kit-tab" tabindex="0">
+                <div class="row d-flex">
+                    a
+                </div>
+            </div>
+
+            <div class="tab-pane fade p-3 p-xxl-4" id="stay-well-pane" role="tabpanel" aria-labelledby="stay-well-tab" tabindex="0">
+                <div class="row d-flex">
+                    q
+                </div>
+            </div>
+
+            <div class="tab-pane fade p-3 p-xxl-4" id="trusted-sources-pane" role="tabpanel" aria-labelledby="trusted-sources-tab" tabindex="0">
+                <div class="row d-flex">
+                    b
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

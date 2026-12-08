@@ -2,46 +2,46 @@
 {% block columns %}
 <div class="container-fluid h-100">
     <div class="row h-100">
-        <div class="col-2 order-2 h-100 p-sm-3 p-0 position-fixed bg-primary text-white" id="sidebar">
-            <a href="" class="h1 text-white text-decoration-none text-center">
+        <div class="col-2 order-2 h-100 p-sm-3 p-0 position-fixed ww-text-primary-muted" id="sidebar">
+            <a href="/" class="h1 text-white text-decoration-none text-center">
                 <p>
-                    <img class="mx-auto d-sm-inline" src="{{ static('images/icon.svg') }}" role="img" aria-hidden="true"/>
+                    <img class="mx-auto d-sm-inline" src="{{ static('images/icon.svg') }}" role="img" height="30px" width="30px" aria-hidden="true"/>
                     <span class="d-none d-sm-inline">waywell</span>
                 </p>
             </a>
             <p class="d-none d-sm-inline mb-2">Travel well</p>
 
             <nav aria-label="Dashboard navigation">
-              <ul class="nav nav-pills flex-column mb-sm-auto mb-0 align-items-center align-items-sm-start">
-                    <li class="nav-item align-middle px-0">
-                        <a href="{{ url('discover') }}" class="nav-link text-white">
+              <ul class="nav sb-nav nav-pills flex-column mx-auto text-center text-sm-start">
+                    <li class="nav-item px-0 {% if title == 'Discover' %}active{% endif %}">
+                        <a href="{{ url('discover') }}" class="nav-link">
                             <span class="material-symbols-outlined">explore</span>
                             <span class="ms-1 d-none d-sm-inline">Discover</span>
                         </a>
                     </li>
                     {% if request.user.is_authenticated %}
-                    <li class="nav-item align-middle px-0">
-                        <a href="/dashboard/guide/1" class="nav-link text-white">
+                    <li class="nav-item px-0 {% if title == 'Guide' %}active{% endif %}">
+                        <a href="{{ url('guide', args=[trip_dest.id])}}" class="nav-link">
                             <span class="material-symbols-outlined">map</span>
-                            <span class="ms-1 d-none d-sm-inline">My Guide</span>
+                            <span class="ms-1 d-none d-sm-inline">Guide</span>
                         </a>
                     </li>
                     {% endif %}
-                    <li class="nav-item align-middle px-0">
-                        <a href="{{ url('news') }}" class="nav-link text-white">
+                    <li class="nav-item px-0 {% if title == 'Worldwide emergencies' %}active{% endif %}">
+                        <a href="{{ url('news') }}" class="nav-link">
                             <span class="material-symbols-outlined">e911_emergency</span>
                             <span class="ms-1 d-none d-sm-inline">Worldwide Emergencies</span>
                         </a>
                     </li>
                     {% if request.user.is_authenticated %}
-                    <li class="nav-item align-middle px-0">
-                        <a href="{{ url('calendar') }}" class="nav-link text-white">
+                    <li class="nav-item px-0 {% if title == 'Calendar' %}active{% endif %}">
+                        <a href="{{ url('calendar') }}" class="nav-link">
                             <span class="material-symbols-outlined">calendar_month</span>
                             <span class="ms-1 d-none d-sm-inline">Calendar</span>
                         </a>
                     </li>
-                    <li class="nav-item align-middle px-0">
-                        <a href="{{ url('checklist') }}" class="nav-link text-white">
+                    <li class="nav-item px-0 {% if title == 'My Checklist' %}active{% endif %}">
+                        <a href="{{ url('checklist') }}" class="nav-link">
                             <span class="material-symbols-outlined">checklist</span>
                             <span class="ms-1 d-none d-sm-inline">My Checklist</span>
                         </a>
@@ -50,8 +50,8 @@
                 </ul>
             </nav>
 
-            <div class="col-2 text-center fixed-bottom">
-                <a href="" class="text-white text-decoration-none">
+            <div class="col-2 fixed-bottom p-4">
+                <a href="" class="ww-text-primary-muted text-decoration-none">
                     <p>
                         <span class="material-symbols-outlined">help</span>
                         <span class="ms-1 d-none d-sm-inline">Help and trusted sources</span>
@@ -62,21 +62,26 @@
         </div>
         <div class="col offset-2" id="main">
             <!-- top bar -->
-            <div class="row col-10 offset-2 bg-white p-3 fixed-top" id="top-navbar">
-                <div class="col align-self-center text-start">
-                    <span class="ms-1 d-none d-sm-inline">Your travel companion /</span> {{ title }}
+            <div class="row d-flex col-10 offset-2 ww-bg-lightest p-3 fixed-top" id="top-navbar">
+                <div class="col-md flex-column align-content-center text-center text-md-start mx-0 mx-lg-3">
+                    <span class="ww-muted">Your travel companion</span> <span class="fw-semibold">/ {{ title }}</span>
                 </div>
+                <div class="col-md flex-column align-content-center text-center text-md-end mx-0 mx-lg-3">
                 {% if request.user.is_authenticated %}
-                <div class="col align-self-center text-end">
-                    <span class="material-symbols-outlined">notifications</span>
-                    <span>My Account</span>
-                    <a href="{{ url('logout') }}"><button type="button" class="btn btn-light">Logout</button></a>
-                </div>
+                    <button type="button" class="btn"><span class="material-symbols-outlined align-middle mx-2">notifications</span></button>
+                    <a href="{{ url('settings') }}"><button type="button" class="btn ww-btn-light">My Account</button></a>
+                    <a href="{{ url('logout') }}"><button type="button" class="btn ww-btn-light">Logout</button></a>
+                {% else %}
+                    <a href="{{ url('login') }}"><button type="button" class="btn ww-btn-light">Login</button></a>
                 {% endif %}
+                    <button type="button" class="btn ww-btn-light float-end mx-2" data-bs-toggle="modal" data-bs-target="#theme-modal">
+                        <span id="current-theme material-symbols-outlined"></span> Themes
+                    </button>
+                </div>
             </div>
 
             <!-- this is where site content goes-->
-            <div class="container mt-5" id="content">
+            <div class="container" id="content" style="margin-top: 6em">
             {% block content %}{% endblock %}
             </div>
 
