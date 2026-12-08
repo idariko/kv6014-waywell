@@ -2,7 +2,7 @@
 {% block columns %}
 <div class="container-fluid h-100">
     <div class="row h-100">
-        <div class="col-lg-5 col-2 order-2 h-100 p-lg-5 p-0 position-fixed ww-bg-secondary" id="sidebar">
+        <div class="col-lg-5 col-2 order-2 h-100 p-lg-5 p-0 position-fixed" id="sidebar-auth">
             <a href="/" class="text-decoration-none text-center text-lg-start">
                 <h1 class="h2 fw-semibold">
                     <img class="mx-auto d-sm-inline" src="{{ static('images/icon_dark.svg') }}" role="img" width="44px" height="44px" aria-hidden="true"/>
@@ -28,7 +28,7 @@
         </div>
         <div class="col offset-2 offset-lg-5 h-100" id="main">
             <!-- top bar -->
-            <div class="row d-flex col-7 offset-5 ww-bg-lightest p-3 fixed-top" id="top-navbar">
+            <div class="row d-flex col-10 col-lg-7 offset-2 offset-lg-5 ww-bg-lightest p-3 fixed-top" id="top-navbar">
                 <div class="align-content-center">
                     <button type="button" class="btn ww-btn-light float-end mx-2" data-bs-toggle="modal" data-bs-target="#theme-modal">
                         <span id="current-theme material-symbols-outlined"></span> Themes

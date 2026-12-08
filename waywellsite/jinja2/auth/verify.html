@@ -1,13 +1,13 @@
 {% extends "base_auth.html" %}
 {% block content %}
 <div class="container d-flex h-100">
-    <div class="p-5 m-auto">
+    <div class="p-5 m-auto col-lg-6">
         <h2 class="h3">Verify Email</h2>
         <p>
             A verification email has been sent to <span id="input-email">{{ email }}</span>.
             Your account will not be active until it's verified.
         </p>
-        <p class="small text-muted mb-3">This is a demo only and no email has been sent. All input is accepted.</p>
+        <p class="small ww-muted mb-3">This is a demo only and no email has been sent. All input is accepted.</p>
         <form method="post" action="{{ url('verify') }}">
             {{ csrf_input }}
             {{ form }}
