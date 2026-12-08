@@ -16,6 +16,37 @@
 	<body>
 		{% block columns %}
 		{% endblock %}
+
+		<div id="theme-modal" class="modal fade" tabindex="-1" aria-labelledby="theme-form-heading">
+			<div class="modal-dialog modal-dialog-centered">
+				<dialog class="modal-content p-0">
+					<form id="theme-form" class="modal-content p-3">
+						<h1 id="theme-form-heading" class="h5 fw-bold mb-3">Choose a theme</h1>
+						<div class="row mb-3">
+							<select id="theme-select" class="form-select" onchange="switchTheme()" aria-label="Themes">
+								{% set theme_options = [
+									("light", "Light"),
+									("dark", "Dark")
+								] %}
+
+								{% for value, name in theme_options %}
+									<option value="{{ value }}">{{ name }}</option>
+								{% endfor %}
+							</select>
+						</div>
+						<p class="ww-muted small">Changes are saved locally in this browser.</p>
+
+						<p id="test"></p>
+
+						<div class="d-flex gap-2 flex-wrap">
+							<button type="button" class="btn ww-btn-light ms-auto" data-bs-dismiss="modal">Close</button>
+						</div>
+					</form>
+				</dialog>
+			</div>
+		</div>
+
+		<script src="{{ static('custom/theme_toggle.js') }}"></script>
 		<script src="{{ static('bootstrap/js/bootstrap.bundle.js') }}"></script>
 	</body>
 </html>
