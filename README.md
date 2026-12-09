@@ -3,7 +3,7 @@ This is just to avoid confusion when/if multiple people attempt to make conflict
 
 Test admin login is "admin@postgr.es", "a" (not a real email address). Database name is "waywell" instead of "postgres".
 
-When running this, make sure all dependencies are installed (read requirements.txt). To open the site, navigate to the root waywellsite folder in the console and then run the command: `python manage.py runserver`. If you experience any problems with the database, make sure there exists one called waywell. The default postgres maintenance database is no longer used.
+When running this, make sure all dependencies are installed (read requirements.txt). To open the site, navigate to the root waywellsite folder in the console (`cd waywellsite`) and then run the command: `python manage.py runserver`. If you experience any problems with the database, make sure there exists one called waywell. The default postgres maintenance database is no longer used.
 
 Missing/demo features:
 - Trips are not saved to accounts
