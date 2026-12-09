@@ -1,7 +1,7 @@
 from django.shortcuts import get_object_or_404, get_list_or_404, render
 from .models import Country
 from .forms import SearchForm
-from .searches import search_country_name
+from .searches import deep_search_text_field
 from django.urls import reverse
 from django.shortcuts import redirect
 from django.views.decorators.csrf import csrf_protect
@@ -65,7 +65,8 @@ def search(request, search_terms):
         # attempting to cover as much ground as possible (questionable efficiency)
         print(f"PRINT: User input: {search_terms}")
 
-        results = search_country_name(search_terms)
+        results = deep_search_text_field(Country, "country_name", search_terms)
+        results = results | deep_search_text_field(Country, "alt_name", search_terms, strict = True)
 
         print(f"PRINT: Found {len(results)} result/s")
 

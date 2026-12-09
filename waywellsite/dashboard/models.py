@@ -15,9 +15,14 @@ class Country(Model):
                 Upper(F("country_name")),
                 name="country_name_upper_idx",
             ),
+            Index(
+                Upper(F("alt_name")),
+                name="alt_name_upper_idx",
+            ),
         ]
 
     country_name = TextField(db_index=True)  # shows as the title on guide and search results
+    alt_name = TextField(db_index=True, null=True) # used for searching, may be null/blank
 
 class Trip(Model):
     def __str__(self):
