@@ -77,17 +77,17 @@
 
     --ww-form-check-bg: #145b50;
 
-    --ww-lightest: #222b21;
+    --ww-lightest: #2e372d;
 
-    --ww-highlight: #dfeea4;
+    --ww-highlight: #d5ffc0;
 
-    --ww-highlight-dark: #185034;
+    --ww-highlight-dark: #439155;
     --ww-btn-highlight-dark-text: #fff;
-    --ww-btn-highlight-dark-hover: #287d4a;
+    --ww-btn-highlight-dark-hover: #5bae5c;
     --ww-btn-highlight-dark-text-hover: #fff;
 
-    --ww-info: #242c24;
-    --ww-btn-info-text: #24645c;
+    --ww-info: #202720;
+    --ww-btn-info-text: #246442;
     --ww-form-control: #e8f0e9;
 
     --ww-warning: #574d2f;
