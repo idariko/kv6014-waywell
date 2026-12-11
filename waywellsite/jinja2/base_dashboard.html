@@ -69,7 +69,7 @@
                 <div class="col-md flex-column align-content-center text-center text-md-end mx-0 mx-lg-3">
                 {% if request.user.is_authenticated %}
                     <button type="button" class="btn ww-btn-light"><span class="material-symbols-outlined align-middle mx-2">notifications</span></button>
-                    <a href=""><button type="button" class="btn ww-btn-light">My Account</button></a>
+                    <a href="{{ url('settings') }}"><button type="button" class="btn ww-btn-light">My Account</button></a>
                     <a href="{{ url('logout') }}"><button type="button" class="btn ww-btn-light">Logout</button></a>
                 {% else %}
                     <a href="{{ url('login') }}"><button type="button" class="btn ww-btn-light">Login</button></a>

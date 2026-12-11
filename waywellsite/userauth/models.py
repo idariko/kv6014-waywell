@@ -36,3 +36,8 @@ class User(AbstractUser):
     def set_name(self, new_name):
         self.name = new_name
         self.save()
+
+    def change_password(self, new_pass):
+        user = self
+        user.set_password(new_pass)
+        user.save()

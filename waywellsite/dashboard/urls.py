@@ -14,4 +14,5 @@ urlpatterns = [
     path('mychecklist/', views.checklist_redirect),
     path('checklist/', views.checklist_redirect),
     path('calendar/', views.calendar, name="calendar"),
+    path('settings/', views.settings, name="settings"),
 ]

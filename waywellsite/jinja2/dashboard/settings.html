@@ -1,0 +1,80 @@
+{% extends "base_dashboard.html"%}
+{% block content %}
+<section class="my-3 px-0 px-xl-3">
+    <div class="mb-2 p-5 mx-auto col-lg-6">
+        <h2 class="h3">Change name</h2>
+        <form method="post" action="{{ url('settings') }}" class="mb-2">
+            {{ csrf_input }}
+
+            {% if name_change_form.success %}
+            <div class="alert ww-bg-info" role="alert">
+                Change successful.
+            </div>
+            {% endif %}
+
+            {{ name_change_form }}
+
+            <button type="submit" class="btn ww-btn-highlight-dark" name="change_name">Submit</button>
+        </form>
+
+        <hr>
+
+        <h2 class="h3">Change password</h2>
+        <form method="post" action="{{ url('settings') }}" class="mb-2">
+            {{ csrf_input }}
+
+            {% if password_change_form.success %}
+            <div class="alert ww-bg-info" role="alert">
+                Change successful.
+            </div>
+            {% endif %}
+
+            {% if password_change_form.password_incorrect %}
+            <div class="alert ww-bg-danger" role="alert">
+                Current password is incorrect.
+            </div>
+            {% endif %}
+
+            {{ password_change_form.current_password.label }}
+            {{ password_change_form.current_password }}
+
+            {% if password_change_form.passwords_dont_match %}
+            <div class="alert ww-bg-danger" role="alert">
+                Passwords don't match.
+            </div>
+            {% endif %}
+
+            {% if password_change_form.password_invalid %}
+            <div class="alert ww-bg-danger" role="alert">
+                Password is too weak.
+            </div>
+            {% endif %}
+
+            {{ password_change_form.new_password.label }}
+            {{ password_change_form.new_password }}
+
+            {{ password_change_form.new_password_confirm.label }}
+            {{ password_change_form.new_password_confirm }}
+
+            <div class="card ww-card-sharp ww-bg-info ww-text-primary small mx-auto mb-2 px-1 pt-1">
+                <div class="card-body">
+                    <p class="card-title fw-semibold">Password requirements:</p>
+                    <ul class="list-unstyled">
+                        <li class="p-1">
+                            Must contain letters, numbers and special characters (e.g. @!$&).
+                        </li>
+                        <li class="p-1">
+                            Must be at least 8 characters long.
+                        </li>
+                        <li class="p-1">
+                            Must not be common.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <button type="submit" class="btn ww-btn-highlight-dark" name="change_password">Submit</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

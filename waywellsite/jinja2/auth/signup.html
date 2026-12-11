@@ -6,11 +6,18 @@
         <p>Start planning meaningful journeys with Waywell</p>
         <form method="post" action="{{ url('signup') }}">
             {{ csrf_input }}
+
+            {{ form.name.label }}
+            {{ form.name }}
+
             {% if form.already_exists %}
             <div class="alert ww-bg-danger" role="alert">
                 Email is already in use.
             </div>
             {% endif %}
+
+            {{ form.email.label }}
+            {{ form.email}}
 
             {% if form.passwords_dont_match %}
             <div class="alert ww-bg-danger" role="alert">
@@ -23,12 +30,6 @@
                 Password is too weak.
             </div>
             {% endif %}
-
-            {{ form.name.label }}
-            {{ form.name }}
-
-            {{ form.email.label }}
-            {{ form.email}}
 
             {{ form.password.label }}
             {{ form.password }}
