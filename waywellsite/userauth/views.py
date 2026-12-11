@@ -6,7 +6,7 @@ from django.views.decorators.debug import sensitive_variables, sensitive_post_pa
 from django.views.decorators.csrf import csrf_protect, requires_csrf_token
 from .models import User
 from django.core.exceptions import ValidationError
-from django.contrib.auth.password_validation import MinimumLengthValidator, CommonPasswordValidator, UserAttributeSimilarityValidator
+from django.contrib.auth.password_validation import MinimumLengthValidator, CommonPasswordValidator
 from .validators import SpecialPasswordValidator
 from . import forms
 

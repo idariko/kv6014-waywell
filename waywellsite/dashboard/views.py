@@ -1,3 +1,4 @@
+from django.contrib.auth.base_user import AbstractBaseUser
 from django.shortcuts import get_object_or_404, get_list_or_404, render
 from .models import Country
 from .forms import SearchForm
@@ -5,7 +6,12 @@ from .searches import deep_search_text_field
 from django.urls import reverse
 from django.shortcuts import redirect
 from django.views.decorators.csrf import csrf_protect
+from django.views.decorators.debug import sensitive_post_parameters
 from django.contrib.auth.decorators import login_required
+from django.core.exceptions import ValidationError
+from userauth.forms import NameChangeForm, PasswordChangeForm
+from userauth.validators import SpecialPasswordValidator
+from django.contrib.auth.password_validation import MinimumLengthValidator, CommonPasswordValidator
 
 trip_dest = {
     "id": 2,
@@ -133,3 +139,89 @@ def calendar(request):
         "title": "Calendar",
         "trip_dest": trip_dest,
     })
+
+@login_required(login_url="/auth/login/")
+@sensitive_post_parameters()
+@csrf_protect
+def settings(request):
+    if request.method == "POST":
+        if "change_name" in request.POST:
+            print("PRINT: Submission from change_name")
+            name_change_form = NameChangeForm(request.POST)
+            password_change_form = PasswordChangeForm()
+
+            if name_change_form.is_valid():
+                new_name = name_change_form.clean_input()
+
+                user = request.user
+
+                try:
+                    user.set_name(new_name)
+                    name_change_form.set_success_true()
+                    print("PRINT: Name successfully changed")
+                except:
+                    print("ERROR: Name change failed")
+        elif "change_password" in request.POST:
+            print("PRINT: Submission from change_password")
+            invalid_input = False
+            password_change_form = PasswordChangeForm(request.POST)
+            name_change_form = NameChangeForm()
+
+            if password_change_form.is_valid():
+                current_password, new_password, new_password_confirm = password_change_form.clean_input()
+                user = request.user
+
+                # check current password is correct
+                if not user.check_password(current_password):
+                    password_change_form.set_password_incorrect_true()
+                    invalid_input = True
+
+                # check passwords match
+                if new_password != new_password_confirm:
+                    password_change_form.set_passwords_dont_match_true()
+                    invalid_input = True
+
+                # check for weak password
+                try:
+                    SpecialPasswordValidator().validate(new_password)
+                except ValidationError:
+                    password_change_form.set_password_problem_true("alphanumeric_only")
+
+                try:
+                    MinimumLengthValidator().validate(new_password)
+                except ValidationError:
+                    password_change_form.set_password_problem_true("too_short")
+
+                try:
+                    CommonPasswordValidator().validate(new_password)
+                except ValidationError:
+                    password_change_form.set_password_problem_true("common")
+
+                if invalid_input or password_change_form.password_invalid:
+                    return render(request, "dashboard/settings.html", context={
+                        "title": "Settings",
+                        "trip_dest": trip_dest,
+                        "name_change_form": name_change_form,
+                        "password_change_form": password_change_form,
+                    })
+                else:
+                    try:
+                        user.change_password(new_password)
+                        password_change_form.set_success_true()
+
+                        print("PRINT: Password successfully changed")
+                    except:
+                        print("ERROR: Password change failed")
+    else:
+        name_change_form = NameChangeForm()
+        password_change_form = PasswordChangeForm()
+
+    return render(request, "dashboard/settings.html", context={
+        "title": "Settings",
+        "trip_dest": trip_dest,
+        "name_change_form": name_change_form,
+        "password_change_form": password_change_form,
+    })
+
+def settings_redirect(request):
+    return redirect("settings")
