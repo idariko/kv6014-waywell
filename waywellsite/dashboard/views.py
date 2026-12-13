@@ -45,12 +45,12 @@ def discover(request):
         "guide_previews": [  # hardcoded for now. will change to pick randomly from the dataset
             ("Japan", "images/locations/japan.jpg",
              "A morning view of autumn trees, a distant cityscape, and traditional Japanese buildings.",
-             "City adventures and beach escapes.", 2),
+             "City adventures and beach escapes.", 4),
             ("Malaysia", "images/locations/malaysia.jpg", "A line of rowing boats in a river",
              "Coastal days and colourful city streets.", 3),
             ("Vietnam", "images/locations/vietnam.jpg",
              "A distant daytime view of vibrant turquoise waters and its accompanying dock.",
-             "Tropical beaches and historical venues.", 4)],
+             "Tropical beaches and historical venues.", 1)],
         "trip_dest": trip_dest,
     })
 
